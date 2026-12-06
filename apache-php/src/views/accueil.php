@@ -25,6 +25,15 @@
             maxZoom: 19,
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
+        fetch('/test-db')
+            .then(response => response.json())
+            .then(data => {
+                data.forEach(point => {
+                    L.marker([point.latitude, point.longitude])
+                        .addTo(map)
+                        .bindPopup(point.name);
+                });
+            });
     </script>
 </body>
 </html>
