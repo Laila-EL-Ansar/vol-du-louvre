@@ -1,0 +1,482 @@
+/* Style général */
+
+body {
+    margin: 0;
+    background: #0d0d0d;
+    color: #e8e0d0;
+    font-family: Arial, sans-serif;
+}
+
+#app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Carte Leaflet */
+
+#map {
+    flex: 1;
+    height: 100%;
+    min-width: 0;
+    background: #121212;
+}
+
+.carte-sombre {
+    filter: invert(100%)
+            hue-rotate(180deg)
+            brightness(95%)
+            contrast(95%)
+            grayscale(90%);
+}
+
+/* Panneau inventaire */
+
+#inventaire {
+    width: 320px;
+    flex-shrink: 0;
+    background: #0d0d0d;
+    color: #e8e0d0;
+    padding: 20px;
+    box-sizing: border-box;
+    border-right: 2px solid #b91c1c;
+    overflow-y: auto;
+}
+
+#inventaire h2 {
+    color: #e53935;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+/* Grille de l'inventaire */
+
+.grille-inventaire {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.case-inventaire {
+    aspect-ratio: 1;
+    background: #1a1a1a;
+    border: 1px solid #632020;
+    border-radius: 4px;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+}
+
+.case-inventaire:hover {
+    border-color: #e53935;
+    box-shadow: 0 0 12px rgba(229, 57, 53, 0.3);
+    cursor: pointer;
+}
+
+.case-inventaire img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+}
+
+.case-inventaire span {
+    font-size: 11px;
+    text-align: center;
+    color: #e8e0d0;
+    margin-top: 5px;
+}
+
+
+/* ==========================
+   TELEPHONE INTERACTIF
+========================== */
+
+.fond-telephone {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.70);
+    backdrop-filter: blur(4px);
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.telephone-fenetre {
+    position: relative;
+    width: 320px;
+    height: 640px;
+    background: #111;
+    border: 6px solid #2e2e2e;
+    border-radius: 36px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8);
+    overflow: hidden;
+    box-sizing: border-box;
+    max-height: 90vh;
+    max-width: 90vw;
+}
+
+.encoche-telephone {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 28px;
+    background: #000;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    z-index: 2;
+}
+
+.fermer-telephone {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10);
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.fermer-telephone:hover {
+    background: #b91c1c;
+}
+
+.ecran-telephone {
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    padding: 70px 20px 40px;
+    background: linear-gradient(180deg, #151515 0%, #090909 100%);
+    color: white;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.date-telephone {
+    font-size: 15px;
+    color: #d1d5db;
+    margin-bottom: 8px;
+}
+
+.heure-telephone {
+    font-size: 58px;
+    font-weight: 300;
+    margin: 0 0 25px 0;
+}
+
+.verrou-telephone {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.ecran-telephone h3 {
+    margin: 0 0 12px 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.ecran-telephone p {
+    margin: 0;
+    color: #e5e7eb;
+    font-size: 16px;
+}
+
+.barre-telephone {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 110px;
+    height: 5px;
+    background: #d1d5db;
+    border-radius: 999px;
+}
+
+/* Clavier numérique du téléphone */
+
+.points-pin {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 15px 0;
+}
+
+.points-pin span {
+    width: 13px;
+    height: 13px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+}
+
+.points-pin span.rempli {
+    background: white;
+}
+
+.clavier-pin {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 220px;
+    margin-top: 15px;
+}
+
+.clavier-pin button {
+    width: 100%;
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 50%;
+    background: #292929;
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.clavier-pin button:hover {
+    background: #555;
+}
+
+.ecran-telephone .erreur-pin {
+    color: #e53935;
+    font-size: 13px;
+}
+
+.ecran-telephone {
+    overflow-y: auto;
+}
+
+.heure-telephone {
+    margin-bottom: 12px;
+}
+
+.verrou-telephone {
+    margin-bottom: 8px;
+}
+
+/* ==========================
+   APPLICATIONS DU TELEPHONE
+========================== */
+
+.applications-telephone {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 25px;
+    width: 100%;
+    margin-top: 40px;
+}
+
+.application {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.icone-app {
+    width: 65px;
+    height: 65px;
+    border-radius: 17px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 32px;
+    transition: 0.2s;
+}
+
+.application:hover .icone-app {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+}
+
+.application span {
+    font-size: 12px;
+    color: white;
+}
+
+.app-messages {
+    background: #269b52;
+}
+
+.app-photos {
+    background: #a778b7;
+}
+
+.app-notes {
+    background: #c4a438;
+}
+
+.app-appels {
+    background: #258d78;
+}
+
+.ecran-telephone .proprietaire-telephone {
+    margin-top: auto;
+    margin-bottom: 20px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* ==========================
+   APPLICATION MESSAGES
+========================== */
+
+.entete-application {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 10px 0 15px;
+    border-bottom: 1px solid #333;
+    box-sizing: border-box;
+    flex-shrink: 0;
+}
+
+.entete-application button {
+    background: none;
+    border: none;
+    color: #479cff;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.entete-application h3 {
+    margin: 0;
+    font-size: 19px;
+}
+
+
+/* Liste des conversations */
+
+.liste-conversations {
+    width: 100%;
+}
+
+.conversation {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 0;
+    border-bottom: 1px solid #333;
+    cursor: pointer;
+    text-align: left;
+}
+
+.conversation:hover {
+    background: #222;
+}
+
+.avatar-conversation {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #555;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.info-conversation {
+    flex: 1;
+    min-width: 0;
+}
+
+.nom-conversation {
+    font-size: 13px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+}
+
+.nom-conversation span {
+    font-size: 10px;
+    color: #999;
+    font-weight: normal;
+}
+
+.ecran-telephone .apercu-message {
+    font-size: 12px;
+    color: #999;
+    margin-top: 5px;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* Conversation ouverte */
+
+.discussion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 0;
+    flex: 1;
+    padding: 15px 0;
+    box-sizing: border-box;
+
+    overflow-y: auto;
+}
+
+.ecran-telephone .date-discussion {
+    text-align: center;
+    font-size: 11px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.bulle-message {
+    max-width: 80%;
+    padding: 10px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: left;
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+}
+
+.message-envoye {
+    align-self: flex-end;
+    background: #1677ed;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.message-recu {
+    align-self: flex-start;
+    background: #303030;
+    color: white;
+    border-bottom-left-radius: 4px;
+}
