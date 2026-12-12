@@ -20,7 +20,7 @@ L'application repose sur une architecture client-serveur :
 
 Le client communique avec l'API à l'aide de requêtes Fetch. Le serveur interroge la base de données et renvoie les résultats au format JSON.
 
-Vue.js permet de mettre à jour dynamiquement l'interface et l'inventaire sans recharger la page.
+Vue.js met à jour dynamiquement l'interface et l'inventaire sans recharger la page.
 
 ## Base de données
 
@@ -73,8 +73,6 @@ Afin de rendre l'enquête immersive, nous avons ajouté :
 - Un dossier du trafic international contenant des pièces à conviction.
 - Un rapport final et la résolution de l'affaire.
 
-Ces fonctionnalités sont principalement réalisées en HTML, CSS et Vue.js.
-
 ## Solution du jeu
 
 ### Position des objets
@@ -111,10 +109,6 @@ Les coordonnées sont exprimées en degrés décimaux dans le système WGS84.
 - Localisation du dragon : Maison Guimet.
 
 Claire Dubois est à l'origine du SMS anonyme.
-
-## Avertissement
-
-Ce jeu a été réalisé dans un cadre pédagogique. Le scénario, les personnages et les événements sont fictifs. Les personnes et institutions réelles représentées ne sont pas associées aux faits présentés.
 
 Fond cartographique : © OpenStreetMap contributors.
 
