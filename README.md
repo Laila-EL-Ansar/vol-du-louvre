@@ -1,6 +1,6 @@
-# Le Vol du Louvre — Le Secret du Dragon de Jade
+# Le Vol du Louvre - Le Secret du Dragon de Jade
 
-Projet de développement web — ENSG, ING2, 2026-2027.
+Projet de développement web: ENSG, ING2, 2026-2027.
 
 Réalisé par Fadila Hrird et Laila El Ansar.
 
