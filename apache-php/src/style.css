@@ -1,4 +1,4 @@
-/* Style général */
+/* ===== 01 · Structure et carte ===== */
 
 body {
     margin: 0;
@@ -29,7 +29,7 @@ body {
             grayscale(90%);
 }
 
-/* Panneau inventaire */
+/* ===== 02 · Inventaire ===== */
 
 #inventaire {
     width: 320px;
@@ -94,10 +94,13 @@ body {
     margin-top: 5px;
 }
 
+.case-inventaire.selectionne {
+    border: 2px solid #e53935;
+    background: #351717;
+    box-shadow: 0 0 15px rgba(229, 57, 53, 0.6);
+}
 
-/* ==========================
-   TELEPHONE INTERACTIF
-========================== */
+/* ===== 03 · Téléphone et écran verrouillé ===== */
 
 .fond-telephone {
     position: fixed;
@@ -157,6 +160,8 @@ body {
 }
 
 .ecran-telephone {
+    overflow-y: auto;
+    scrollbar-width: none;
     width: 100%;
     height: 100%;
     box-sizing: border-box;
@@ -170,6 +175,10 @@ body {
     align-items: center;
 }
 
+.ecran-telephone::-webkit-scrollbar {
+    display: none;
+}
+
 .date-telephone {
     font-size: 15px;
     color: #d1d5db;
@@ -179,12 +188,12 @@ body {
 .heure-telephone {
     font-size: 58px;
     font-weight: 300;
-    margin: 0 0 25px 0;
+    margin: 0 0 12px;
 }
 
 .verrou-telephone {
     font-size: 28px;
-    margin-bottom: 15px;
+    margin-bottom: 8px;
 }
 
 .ecran-telephone h3 {
@@ -260,21 +269,7 @@ body {
     font-size: 13px;
 }
 
-.ecran-telephone {
-    overflow-y: auto;
-}
-
-.heure-telephone {
-    margin-bottom: 12px;
-}
-
-.verrou-telephone {
-    margin-bottom: 8px;
-}
-
-/* ==========================
-   APPLICATIONS DU TELEPHONE
-========================== */
+/* ===== 04 · Accueil du téléphone et en-tête commun ===== */
 
 .applications-telephone {
     display: grid;
@@ -338,10 +333,6 @@ body {
     font-size: 12px;
 }
 
-/* ==========================
-   APPLICATION MESSAGES
-========================== */
-
 .entete-application {
     display: flex;
     align-items: center;
@@ -366,6 +357,7 @@ body {
     font-size: 19px;
 }
 
+/* ===== 05 · Messages ===== */
 
 /* Liste des conversations */
 
@@ -438,25 +430,62 @@ body {
 .discussion {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-
-    width: 100%;
-    min-height: 0;
+    gap: 8px;
     flex: 1;
-    padding: 15px 0;
+    overflow-y: auto;
+    padding-right: 6px;
     box-sizing: border-box;
 
-    overflow-y: auto;
+    /* Firefox */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+/* Chrome / Edge / Safari */
+.discussion::-webkit-scrollbar {
+    width: 6px;
+}
+
+.discussion::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.discussion::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+}
+
+.discussion::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.40);
+}
+
+/* Masquer les flèches de défilement */
+.discussion::-webkit-scrollbar-button {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* Confirmation de lecture des messages */
+
+.message-lu {
+    align-self: flex-end;
+    font-size: 10px;
+    color: #888;
+    margin-top: -5px;
+    padding-right: 5px;
 }
 
 .ecran-telephone .date-discussion {
     text-align: center;
-    font-size: 11px;
+    font-size: 10px;
     color: #999;
-    margin-bottom: 10px;
+    margin: 7px 0 0;
+    flex-shrink: 0;
 }
 
 .bulle-message {
+    box-sizing: border-box;
     max-width: 80%;
     padding: 10px 12px;
     border-radius: 16px;
@@ -481,10 +510,814 @@ body {
     border-bottom-left-radius: 4px;
 }
 
-/* Objet sélectionné dans l'inventaire */
+/* ===== 06 · Photos ===== */
 
-.case-inventaire.selectionne {
-    border: 2px solid #e53935;
-    background: #351717;
-    box-shadow: 0 0 15px rgba(229, 57, 53, 0.6);
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+.galerie button,
+.visionneuse button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    color: #69afff;
+}
+
+.galerie button {
+    aspect-ratio: 1;
+    overflow: hidden;
+}
+
+.galerie img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.visionneuse {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding-top: 10px;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.visionneuse img {
+    width: 100%;
+    height: 0;
+    flex: 1;
+    object-fit: contain;
+}
+
+.infos-photo {
+    text-align: left;
+    background: #222;
+    border-radius: 12px;
+    padding: 12px;
+    line-height: 1.55;
+    color: #ccc;
+}
+
+.infos-photo strong {
+    color: white;
+}
+
+.infos-photo button {
+    margin-top: 8px;
+}
+
+.commandes-photo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.commandes-photo button {
+    width: 44px;
+    height: 44px;
+    font-size: 26px;
+}
+
+.commandes-photo button:disabled {
+    color: #555;
+    cursor: default;
+}
+
+.commandes-photo button[aria-expanded="true"] {
+    background: #183655;
+    border-radius: 50%;
+}
+
+/* ===== 07 · Notes ===== */
+
+.entete-notes button,
+.liste-notes small {
+    color: #ffd35a;
+}
+
+.liste-notes,
+.lecture-note {
+    width: 100%;
+    overflow-y: auto;
+    text-align: left;
+    scrollbar-width: thin;
+    margin-top: 14px;
+}
+
+.liste-notes {
+    border-radius: 12px;
+}
+
+.liste-notes button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    text-align: left;
+    background: #212123;
+    color: white;
+    border: 0;
+    border-bottom: 1px solid #39393b;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.liste-notes button:hover,
+.liste-notes button:focus-visible {
+    background: #373737;
+}
+
+.liste-notes span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 5px;
+    color: #bbb;
+    font-size: 13px;
+}
+
+.liste-notes small {
+    margin-right: 8px;
+    font-size: 12px;
+}
+
+.lecture-note small {
+    display: block;
+    text-align: center;
+    color: #aaa;
+}
+
+.lecture-note h2 {
+    font-size: 22px;
+    margin: 18px 0 12px;
+}
+
+.ecran-telephone .lecture-note p {
+    white-space: pre-line;
+    font-size: 15px;
+    line-height: 1.45;
+}
+
+/* ===== 08 · Appels et messagerie vocale ===== */
+
+.onglets-appels {
+    display: flex;
+    background: #28282a;
+    margin: 12px 0;
+    padding: 3px;
+    border-radius: 10px;
+}
+
+.onglets-appels button,
+.journal-appels button {
+    color: white;
+    background: transparent;
+    border: 0;
+    border-radius: 8px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.onglets-appels button[aria-pressed="true"] {
+    background: #505054;
+}
+
+.journal-appels {
+    width: 100%;
+    text-align: left;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    color-scheme: dark;
+    font-size: 15px;
+}
+
+.journal-appels details {
+    border-bottom: 1px solid #333;
+}
+
+.journal-appels summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 6px 10px 0;
+    cursor: pointer;
+}
+
+.journal-appels summary span:first-child {
+    flex: 1;
+}
+
+.journal-appels small {
+    display: block;
+    color: #aaa;
+    line-height: 1.5;
+}
+
+.journal-appels details > small {
+    margin-bottom: 10px;
+}
+
+.journal-appels .manque,
+.journal-appels .manque small {
+    color: #ff6861;
+}
+
+.journal-appels button, .journal-appels article summary,
+.journal-appels summary span:last-child {
+    color: #60adff;
+}
+
+.journal-appels audio {
+    width: 100%;
+    margin-top: 16px;
+}
+
+.journal-appels article p {
+    font-size: 14px;
+    line-height: 1.5;
+    padding-bottom: 10px;
+}
+
+/* ===== 09 · Fenêtres d’enquête ===== */
+
+.fond-enquete {
+    position: fixed;
+    inset: 0;
+    z-index: 6000;
+
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(5px);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fenetre-enquete {
+    width: 580px;
+    max-width: 90vw;
+    max-height: 90vh;
+    overflow-y: auto;
+
+    background: linear-gradient(145deg, #191919, #090909);
+    border: 1px solid #632020;
+    border-radius: 6px;
+
+    padding: 28px;
+    box-sizing: border-box;
+
+    color: #e8e0d0;
+
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.8);
+
+    animation: apparition-enquete 0.3s ease;
+}
+
+/* En-tête */
+
+.entete-enquete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 16px;
+    border-bottom: 1px solid #632020;
+
+    color: #e53935;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.mention-confidentiel {
+    color: #999;
+    font-size: 10px;
+}
+
+/* Contenu de la fenêtre */
+
+.contenu-enquete {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    padding: 30px 0;
+}
+
+.image-enquete {
+    width: 130px;
+    height: 150px;
+    object-fit: contain;
+    flex-shrink: 0;
+
+    filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
+}
+
+.texte-enquete {
+    flex: 1;
+    min-width: 0;
+}
+
+.texte-enquete h2 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+    margin: 0 0 18px;
+}
+
+.texte-enquete p {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-style: italic;
+    line-height: 1.7;
+    color: #c9c0b1;
+    white-space: pre-line;
+}
+
+/* Bouton */
+
+.pied-enquete {
+    gap: 12px;
+    display: flex;
+    justify-content: flex-end;
+
+    border-top: 1px solid #632020;
+    padding-top: 18px;
+}
+
+.bouton-enquete {
+    background: #991b1b;
+    color: #f5eee4;
+
+    border: 1px solid #b91c1c;
+    border-radius: 3px;
+
+    padding: 12px 20px;
+
+    font-size: 12px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.bouton-enquete:hover {
+    background: #b91c1c;
+    box-shadow: 0 0 15px rgba(185, 28, 28, 0.4);
+}
+
+/* Animation d'ouverture */
+
+@keyframes apparition-enquete {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bouton-annuler {
+    background: transparent;
+    border-color: #444;
+    color: #aaa;
+}
+
+.bouton-enquete:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.bouton-enquete:disabled:hover {
+    box-shadow: none;
+}
+
+/* Confirmation de récupération */
+
+.confirmation-recuperation {
+    margin-top: 20px;
+    padding: 12px 0;
+
+    border-top: 1px solid #333;
+
+    color: #83b88a;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* ===== 10 · Déverrouillage des archives ===== */
+
+.formulaire-archives {
+    margin-top: 25px;
+}
+
+.saisie-archives {
+    display: block;
+
+    width: 180px;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px;
+
+    background: #090909;
+    color: #e8e0d0;
+
+    border: 1px solid #632020;
+    border-radius: 4px;
+
+    font-family: monospace;
+    font-size: 30px;
+    letter-spacing: 12px;
+    text-align: center;
+
+    outline: none;
+}
+
+.saisie-archives:focus {
+    border-color: #e53935;
+    box-shadow: 0 0 15px rgba(229, 57, 53, 0.2);
+}
+
+.saisie-archives::placeholder {
+    color: #555;
+}
+
+.texte-enquete .erreur-archives {
+    color: #e53935;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-style: normal;
+    margin-top: 12px;
+}
+
+/* ===== 11 · Introduction et journal ===== */
+
+.intro-enquete {
+    position: fixed;
+    inset: 0;
+    z-index: 7000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    box-sizing: border-box;
+    background: rgba(9, 8, 7, .96);
+}
+
+.intro-cadre {
+    width: 850px;
+    max-width: 100%;
+    max-height: 96vh;
+    display: flex;
+    flex-direction: column;
+    background: #151210;
+    border: 1px solid #63362c;
+    box-shadow: 0 20px 70px #000;
+    color: #e8e0d0;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.intro-entete,
+.intro-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 24px;
+    flex-shrink: 0;
+}
+
+.intro-entete {
+    border-bottom: 1px solid #63362c;
+    color: #c98c76;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.intro-navigation {
+    border-top: 1px solid #63362c;
+}
+
+.intro-enquete button,
+.documents-enquete button {
+    font-family: "Times New Roman", Times, serif;
+}
+
+.intro-contenu {
+    overflow-y: auto;
+    min-height: 0;
+    padding: 24px;
+    scrollbar-color: #86654a #221c17;
+    animation: apparition-enquete .3s ease;
+}
+
+.intro-titre {
+    text-align: center;
+    padding: 55px 12px;
+}
+
+.intro-titre h1 {
+    font-size: clamp(35px, 6vw, 66px);
+    font-weight: normal;
+    margin: 24px 0 8px;
+}
+
+.intro-titre h2 {
+    color: #bf9360;
+    font-weight: normal;
+    font-size: clamp(22px, 4vw, 36px);
+}
+
+.intro-titre p,.intro-briefing p,
+.intro-briefing li {
+    font-size: 19px;
+    line-height: 1.55;
+}
+
+.intro-journal img {
+    display: block;
+    max-width: 100%;
+    width: 650px;
+    height: auto;
+    margin: auto;
+}
+
+/* ===== 12 · Fiches de police ===== */
+
+.fiche-police {
+    position: relative;
+    isolation: isolate;
+    color: #38291d;
+    font-family: "Times New Roman", Times, serif;
+    padding: clamp(18px, 4vw, 42px);
+    background: radial-gradient(ellipse at 42% 34%, #eee0ba 0%, #d9c49a 65%, #ad9062 100%);
+    box-shadow: inset 0 0 45px #79552a55, 0 6px 20px #0008;
+}
+
+.fiche-police::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: .19;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+}
+
+.fiche-entete,
+.fiche-pied {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+}
+
+.fiche-entete {
+    padding-bottom: 16px;
+    border-bottom: 3px double #6d5537;
+    font-weight: bold;
+}
+
+.fiche-entete small {
+    font-weight: normal;
+}
+
+.fiche-police h2 {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: clamp(23px, 4vw, 32px);
+    margin: 22px 0 5px;
+}
+
+.fiche-reference {
+    text-align: center;
+    color: #754336;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin: 0 0 24px;
+}
+
+.fiche-identite {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #987f5b;
+}
+
+.portrait-police {
+    margin: 0;
+    background: #e9dbba;
+    padding: 7px;
+    box-shadow: 2px 3px 8px #61482b66;
+    transform: rotate(-2deg);
+    align-self: start;
+}
+
+.portrait-police img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%) sepia(32%) contrast(.92);
+}
+
+.portrait-police figcaption {
+    font-size: 9px;
+    text-align: center;
+    margin-top: 7px;
+}
+
+.fiche-police h3 {
+    font-size: 18px;
+    margin: 20px 0 6px;
+}
+
+.fiche-identite h3 {
+    font-size: 28px;
+    margin: 4px 0;
+}
+
+.fiche-statut {
+    color: #8d392f;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.fiche-profession {
+    font-style: italic;
+    margin: 5px 0 12px;
+}
+
+.fiche-identite dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 5px 12px;
+    font-size: 15px;
+    margin: 0;
+}
+
+.fiche-identite dt {
+    font-weight: bold;
+}
+
+.fiche-identite dd {
+    margin: 0;
+}
+
+.fiche-police p:not(.fiche-reference):not(.fiche-statut) {
+    line-height: 1.45;
+}
+
+.fiche-observation {
+    border-left: 3px solid #98483b;
+    padding: 8px 12px;
+    font-style: italic;
+    background: #79552a0e;
+}
+
+.tampon-police {
+    display: inline-block;
+    border: 3px double #943e32;
+    padding: 5px 9px;
+    color: #943e32;
+    font-weight: bold;
+    font-size: 12px;
+    transform: rotate(-5deg);
+    text-align: center;
+}
+
+.fiche-pied {
+    border-top: 1px solid #987f5b;
+    margin-top: 25px;
+    padding-top: 18px;
+}
+
+/* ===== 13 · Navigation, SMS et documents ===== */
+
+.onglets-fiches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+}
+
+.onglets-fiches button {
+    flex: 1;
+    padding: 10px;
+    background: #352a20;
+    color: #e8e0d0;
+    border: 1px solid #69503b;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.onglets-fiches button.active {
+    background: #7c2d25;
+    border-color: #bc7360;
+}
+
+.navigation-fiches {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.intro-sms {
+    max-width: 340px;
+    margin: auto;
+    padding: 25px;
+    border: 5px solid #383838;
+    border-radius: 28px;
+    background: #101010;
+}
+
+.intro-sms p {
+    font-size: 12px;
+    color: #aaa;
+}
+
+.intro-sms div {
+    background: #303030;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 14px 14px 14px 3px;
+    line-height: 1.45;
+}
+
+.intro-fiction {
+    display: block;
+    padding: 0 24px 12px;
+    color: #b5a89a;
+    font-size: 11px;
+}
+
+.documents-enquete {
+    border-top: 1px solid #63362c;
+    margin-top: 25px;
+    padding-top: 12px;
+}
+
+.documents-enquete button {
+    display: block;
+    width: 100%;
+    background: #1b1715;
+    color: #e8e0d0;
+    border: 1px solid #63362c;
+    text-align: left;
+    padding: 10px;
+    margin-bottom: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.documents-enquete button:hover {
+    background: #54241e;
+}
+
+/* ===== 14 · Adaptation aux petits écrans ===== */
+
+@media (max-width: 550px) {
+    .intro-contenu {
+        padding: 12px;
+    }
+
+    .fiche-identite {
+        grid-template-columns: 100px 1fr;
+        gap: 12px;
+    }
+
+    .portrait-police img {
+        height: 130px;
+    }
+
+    .fiche-identite dl {
+        grid-template-columns: 1fr;
+    }
+
+    .fiche-entete,
+    .fiche-pied {
+        flex-wrap: wrap;
+    }
 }
