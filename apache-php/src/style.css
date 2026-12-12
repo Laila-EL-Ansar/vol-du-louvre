@@ -480,3 +480,11 @@ body {
     color: white;
     border-bottom-left-radius: 4px;
 }
+
+/* Objet sélectionné dans l'inventaire */
+
+.case-inventaire.selectionne {
+    border: 2px solid #e53935;
+    background: #351717;
+    box-shadow: 0 0 15px rgba(229, 57, 53, 0.6);
+}

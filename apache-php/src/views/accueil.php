@@ -16,7 +16,7 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
     <!-- Notre feuille de style -->
-    <link rel="stylesheet" href="/style.css?v=6">
+    <link rel="stylesheet" href="/style.css?v=8">
 
 </head>
 
@@ -35,9 +35,12 @@
             <div class="grille-inventaire">
 
                 <div class="case-inventaire"
-                     v-for="n in 8"
-                     :key="n"
-                     @click="ouvrirObjet(inventaire[n - 1])">
+                    v-for="n in 8"
+                    :key="n"
+                    :class="{ selectionne: inventaire[n - 1] &&
+                            objetSelectionne !== null &&
+                            objetSelectionne.id === inventaire[n - 1].id }"
+                    @click="ouvrirObjet(inventaire[n - 1])">
 
                     <template v-if="inventaire[n - 1]">
 
@@ -313,6 +316,8 @@
             data() {
                 return {
                     inventaire: [],
+                    objetSelectionne: null,
+                    objetsDebloques: [],
                     telephoneOuvert: false,
                     telephoneDeverrouille: false,
                     codePin: "",
@@ -434,7 +439,194 @@
 
                     }
                 },
-                                // Ouverture d'un objet de l'inventaire
+
+                async debloquerParCode(objet) {
+
+                    // Vérifier si l'objet est déjà débloqué
+
+                    if (this.objetsDebloques.includes(Number(objet.id))) {
+
+                        alert("Ces archives sont déjà ouvertes.");
+                        return;
+
+                    }
+
+                    try {
+
+                        // Récupération de l'indice
+
+                        const response = await fetch('/api/objets/' + objet.id);
+
+                        if (!response.ok) {
+                            throw new Error("Objet introuvable");
+                        }
+
+                        const details = await response.json();
+
+                        // Demander le code au joueur
+
+                        const codeSaisi = prompt(
+                            details.indice + "\n\nSaisissez le code à quatre chiffres :"
+                        );
+
+                        if (codeSaisi === null) {
+                            return;
+                        }
+
+                        // Vérifier le format du code
+
+                        if (!/^\d{4}$/.test(codeSaisi)) {
+
+                            alert("Le code doit contenir quatre chiffres.");
+                            return;
+
+                        }
+
+                        // Envoyer le code à notre API
+
+                        const verification = await fetch(
+                            '/api/objets/' + objet.id + '/verifier-code',
+                            {
+                                method: 'POST',
+
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+
+                                body: JSON.stringify({
+                                    code: codeSaisi
+                                })
+                            }
+                        );
+
+                        if (!verification.ok) {
+                            throw new Error("Erreur de vérification");
+                        }
+
+                        const resultat = await verification.json();
+
+                        if (resultat.succes) {
+
+                            // Faire apparaître le nouvel objet
+
+                            if (resultat.objet_libere !== null) {
+
+                                await chargerObjet(resultat.objet_libere);
+
+                            }
+
+                            this.objetsDebloques.push(Number(objet.id));
+
+                            alert("Les archives sont déverrouillées.");
+
+                        } else {
+
+                            alert("Code incorrect.");
+
+                        }
+
+                    } catch (erreur) {
+
+                        console.error(erreur);
+
+                        alert("Impossible de déverrouiller les archives.");
+
+                    }
+                },
+
+                async afficherCode(objet) {
+
+                    try {
+
+                        const response = await fetch('/api/objets/' + objet.id);
+
+                        if (!response.ok) {
+                            throw new Error("Objet introuvable");
+                        }
+
+                        const details = await response.json();
+
+                        // Affichage du code découvert
+
+                        alert("Code découvert : " + details.code);
+
+                        // Chargement du nouvel objet
+
+                        if (!this.objetsDebloques.includes(Number(objet.id))) {
+
+                            if (details.objet_libere !== null) {
+
+                                await chargerObjet(details.objet_libere);
+
+                            }
+
+                            this.objetsDebloques.push(Number(objet.id));
+                        }
+
+                    } catch (erreur) {
+
+                        console.error(erreur);
+
+                        alert("Impossible de consulter le manuscrit.");
+
+                    }
+                },
+
+                async debloquerObjet(objet) {
+
+                    if (this.objetsDebloques.includes(Number(objet.id))) {
+
+                        alert("Cet objet a déjà été débloqué.");
+                        return;
+                    }
+
+                    try {
+
+                        const response = await fetch('/api/objets/' + objet.id);
+
+                        if (!response.ok) {
+                            throw new Error("Objet introuvable");
+                        }
+
+                        const details = await response.json();
+
+                        if (this.objetSelectionne !== null &&
+                            Number(this.objetSelectionne.id) ===
+                            Number(details.objet_requis)) {
+
+                            // Chargement du nouvel objet
+
+                            if (details.objet_libere !== null) {
+
+                                await chargerObjet(details.objet_libere);
+
+                            }
+
+                            // Enregistrement du déblocage
+
+                            this.objetsDebloques.push(Number(objet.id));
+
+                            this.objetSelectionne = null;
+
+                            alert("Bravo ! Vous avez déverrouillé le coffret.");
+
+                        } else {
+
+                            // Affichage de l'indice provenant de PostGIS
+
+                            alert(details.indice || "Il vous manque un objet.");
+
+                        }
+
+                    } catch (erreur) {
+
+                        console.error(erreur);
+
+                        alert("Impossible de débloquer cet objet.");
+
+                    }
+                },
+                                                // Ouverture d'un objet de l'inventaire
 
                 ouvrirObjet(objet) {
 
@@ -442,14 +634,25 @@
                         return;
                     }
 
+                    // Ouverture du téléphone
                     if (Number(objet.id) === 6) {
 
                         this.telephoneOuvert = true;
 
                     } else {
 
-                        alert(objet.nom);
+                        // Sélection ou désélection de l'objet
 
+                        if (this.objetSelectionne !== null &&
+                            this.objetSelectionne.id === objet.id) {
+
+                            this.objetSelectionne = null;
+
+                        } else {
+
+                            this.objetSelectionne = objet;
+
+                        }
                     }
                 },
 
@@ -539,88 +742,148 @@
         // RECUPERATION DES OBJETS
         // ==========================
 
-        fetch('/api/objets')
+        // Création d'un marqueur sur la carte
 
-            .then(response => response.json())
+        function creerMarqueur(objet) {
 
-            .then(data => {
+            // Empêcher la création de doublons
 
-                data.forEach(objet => {
+            var existeDeja = marqueurs.some(
+                element => Number(element.objet.id) === Number(objet.id)
+            );
 
-                    // Création de l'icône
+            if (existeDeja) {
+                return;
+            }
 
-                    var icone = L.icon({
+            var icone = L.icon({
+                iconUrl: '/images/' + objet.icone,
+                iconSize: [75, 75],
+                iconAnchor: [37.5, 37.5],
+                popupAnchor: [0, -37.5]
+            });
 
-                        iconUrl: '/images/' + objet.icone,
+            var marker = L.marker([
+                objet.latitude,
+                objet.longitude
+            ], {
+                icon: icone
+            });
 
-                        iconSize: [75, 75],
+            // Interaction avec les objets
 
-                        iconAnchor: [37.5, 37.5],
+            marker.on('click', async function () {
 
-                        popupAnchor: [0, -37.5]
+                var dejaRecupere = jeu.inventaire.some(
+                    item => Number(item.id) === Number(objet.id)
+                );
 
-                    });
+                if (objet.type === 'recuperation' && !dejaRecupere) {
 
+                    try {
 
-                    // Création du marqueur
+                        // Récupération des informations de l'objet
 
-                    var marker = L.marker([
+                        const response = await fetch('/api/objets/' + objet.id);
 
-                        objet.latitude,
+                        if (!response.ok) {
+                            throw new Error("Objet introuvable");
+                        }
 
-                        objet.longitude
+                        const details = await response.json();
 
-                    ], {
+                        // Chargement de l'objet éventuellement libéré
 
-                        icon: icone
+                        if (details.objet_libere !== null) {
 
-                    });
-
-
-                    // Récupération lors du clic
-
-                    marker.on('click', function () {
-
-                        var dejaRecupere = jeu.inventaire.some(
-
-                            item => String(item.id) === String(objet.id)
-
-                        );
-
-                        if (objet.type === 'recuperation'
-                            && ['1', '6'].includes(String(objet.id))
-                            && !dejaRecupere) {
-
-                            jeu.inventaire.push(objet);
-
-                            actualiserMarqueurs();
-
-                        } else {
-
-                            marker.bindPopup(objet.nom).openPopup();
+                            await chargerObjet(details.objet_libere);
 
                         }
 
-                    });
+                        // Ajout à l'inventaire sans doublon
 
+                        if (!jeu.inventaire.some(
+                            item => Number(item.id) === Number(objet.id)
+                        )) {
 
-                    // Stockage des marqueurs
+                            jeu.inventaire.push(details);
 
-                    marqueurs.push({
+                        }
 
-                        marker: marker,
+                        actualiserMarqueurs();
 
-                        objet: objet
+                        // Récupération du dragon de jade
 
-                    });
+                        if (Number(objet.id) === 5) {
 
-                });
+                            alert("Vous avez retrouvé le dragon de jade !");
 
-                actualiserMarqueurs();
+                        }
+
+    } catch (erreur) {
+
+        console.error(erreur);
+
+        alert("Impossible de récupérer cet objet.");
+
+    }
+
+                } else if (objet.type === 'deblocage_objet') {
+
+                    jeu.debloquerObjet(objet);
+
+                } else if (objet.type === 'code') {
+
+                    jeu.afficherCode(objet);
+
+                } else if (objet.type === 'deblocage_code') {
+
+                    jeu.debloquerParCode(objet);
+
+                } else {
+
+                    marker.bindPopup(objet.nom).openPopup();
+
+                }
 
             });
 
+            marqueurs.push({
+                marker: marker,
+                objet: objet
+            });
 
+            actualiserMarqueurs();
+        }
+
+
+        // Chargement des objets disponibles au démarrage
+
+        fetch('/api/objets')
+            .then(response => response.json())
+            .then(data => {
+
+                data.forEach(objet => {
+                    creerMarqueur(objet);
+                });
+
+            })
+            .catch(erreur => console.error(erreur));
+
+        // Chargement d'un nouvel objet depuis l'API
+
+        async function chargerObjet(id) {
+
+            const response = await fetch('/api/objets/' + id);
+
+            if (!response.ok) {
+                throw new Error("Impossible de charger l'objet");
+            }
+
+            const objet = await response.json();
+
+            creerMarqueur(objet);
+        }
         // ==========================
         // GESTION DU ZOOM
         // ==========================
