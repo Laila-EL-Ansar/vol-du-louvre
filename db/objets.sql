@@ -1,7 +1,4 @@
--- PROJET WEB : VOL DU LOUVRE
--- Création et remplissage de la table objets
-
--- Création de la table
+-- Le scénario remplace les cinq objets de départ en conservant leurs identifiants.
 CREATE TABLE objets (
     id SERIAL PRIMARY KEY,
     nom TEXT NOT NULL,
@@ -14,7 +11,6 @@ CREATE TABLE objets (
     objet_requis INTEGER REFERENCES objets(id)
 );
 
--- Clé mystérieuse : Jardin des Tuileries
 INSERT INTO objets (
     nom, description, geom, type, zoom_min, icone
 )
@@ -27,7 +23,6 @@ VALUES (
     'cle.png'
 );
 
--- Mallette du voleur : Place de la Concorde
 INSERT INTO objets (
     nom, description, geom, type, zoom_min, icone, objet_requis
 )
@@ -41,7 +36,6 @@ VALUES (
     (SELECT id FROM objets WHERE nom = 'Clé mystérieuse')
 );
 
--- Message secret : Arc de Triomphe
 INSERT INTO objets (
     nom, description, geom, type, zoom_min, icone, code
 )
@@ -55,7 +49,6 @@ VALUES (
     '1789'
 );
 
---Coffre-fort : Tour Eiffel
 INSERT INTO objets (
     nom, description, geom, type, zoom_min, icone, code
 )
@@ -69,7 +62,6 @@ VALUES (
     '1789'
 );
 
---Tableau volé : Musée d'Orsay
 INSERT INTO objets (
     nom, description, geom, type, zoom_min, icone, objet_requis
 )

@@ -4,18 +4,11 @@ declare(strict_types=1);
 
 require_once 'flight/Flight.php';
 
-
-// Page d'accueil
-
-Flight::route('/', function() {
+Flight::route('/', function () {
     Flight::render('accueil');
 });
 
-
-// Test de connexion à la base de données
-
 Flight::route('/test-db', function () {
-
     $host = 'db';
     $port = 5432;
     $dbname = 'mydb';
@@ -35,11 +28,7 @@ Flight::route('/test-db', function () {
     Flight::json($results);
 });
 
-
-// Récupération des objets disponibles au démarrage
-
 Flight::route('GET /api/objets', function () {
-
     $link = pg_connect("host=db port=5432 dbname=mydb user=postgres password=postgres");
 
     $sql = "SELECT id, nom, type, zoom_min, icone,
@@ -55,50 +44,36 @@ Flight::route('GET /api/objets', function () {
     Flight::json($results);
 });
 
-
-// Récupération des informations d'un objet précis
-
 Flight::route('GET /api/objets/@id', function ($id) {
-
     $link = pg_connect("host=db port=5432 dbname=mydb user=postgres password=postgres");
 
+    // Seul le manuscrit révèle son code. Les codes de déverrouillage restent côté serveur.
     $sql = "SELECT id, nom, description, type,
-        zoom_min, icone,
-        objet_requis, objet_libere, indice,
-        CASE WHEN type = 'code' THEN code ELSE NULL END AS code,
-        ST_X(geom) AS longitude,
-        ST_Y(geom) AS latitude
-        FROM objets
-        WHERE id = $1";
+            zoom_min, icone,
+            objet_requis, objet_libere, indice,
+            CASE WHEN type = 'code' THEN code ELSE NULL END AS code,
+            ST_X(geom) AS longitude,
+            ST_Y(geom) AS latitude
+            FROM objets
+            WHERE id = $1";
 
     $query = pg_query_params($link, $sql, [$id]);
 
     $result = pg_fetch_assoc($query);
 
     if ($result) {
-
         Flight::json($result);
-
     } else {
-
         Flight::json(['erreur' => 'Objet introuvable'], 404);
-
     }
 });
 
-// Vérification du code d'un objet verrouillé
-
 Flight::route('POST /api/objets/@id/verifier-code', function ($id) {
-
     $link = pg_connect("host=db port=5432 dbname=mydb user=postgres password=postgres");
-
-    // Récupération du code saisi par le joueur
 
     $donnees = json_decode(Flight::request()->getBody(), true);
 
     $codeSaisi = $donnees['code'] ?? '';
-
-    // Récupération du véritable code dans PostGIS
 
     $sql = "SELECT code, objet_libere
             FROM objets
@@ -110,27 +85,19 @@ Flight::route('POST /api/objets/@id/verifier-code', function ($id) {
     $objet = pg_fetch_assoc($query);
 
     if (!$objet) {
-
         Flight::json(['erreur' => 'Objet introuvable'], 404);
         return;
-
     }
 
-    // Comparaison des deux codes
-
     if ($objet['code'] === $codeSaisi) {
-
         Flight::json([
             'succes' => true,
             'objet_libere' => $objet['objet_libere']
         ]);
-
     } else {
-
         Flight::json([
             'succes' => false
         ]);
-
     }
 });
 

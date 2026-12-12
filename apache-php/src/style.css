@@ -1,4 +1,4 @@
-/* ===== 01 · Structure et carte ===== */
+/* Structure et carte */
 
 body {
     margin: 0;
@@ -11,8 +11,6 @@ body {
     display: flex;
     height: 100vh;
 }
-
-/* Carte Leaflet */
 
 #map {
     flex: 1;
@@ -29,7 +27,7 @@ body {
             grayscale(90%);
 }
 
-/* ===== 02 · Inventaire ===== */
+/* Inventaire */
 
 #inventaire {
     width: 320px;
@@ -48,8 +46,6 @@ body {
     letter-spacing: 3px;
     font-weight: bold;
 }
-
-/* Grille de l'inventaire */
 
 .grille-inventaire {
     display: grid;
@@ -100,7 +96,7 @@ body {
     box-shadow: 0 0 15px rgba(229, 57, 53, 0.6);
 }
 
-/* ===== 03 · Téléphone et écran verrouillé ===== */
+/* Téléphone et écran verrouillé */
 
 .fond-telephone {
     position: fixed;
@@ -269,7 +265,7 @@ body {
     font-size: 13px;
 }
 
-/* ===== 04 · Accueil du téléphone et en-tête commun ===== */
+/* Accueil du téléphone et en-tête commun */
 
 .applications-telephone {
     display: grid;
@@ -357,9 +353,7 @@ body {
     font-size: 19px;
 }
 
-/* ===== 05 · Messages ===== */
-
-/* Liste des conversations */
+/* Messages */
 
 .liste-conversations {
     width: 100%;
@@ -424,7 +418,6 @@ body {
     text-overflow: ellipsis;
 }
 
-
 /* Conversation ouverte */
 
 .discussion {
@@ -442,6 +435,7 @@ body {
 }
 
 /* Chrome / Edge / Safari */
+
 .discussion::-webkit-scrollbar {
     width: 6px;
 }
@@ -459,14 +453,11 @@ body {
     background: rgba(255, 255, 255, 0.40);
 }
 
-/* Masquer les flèches de défilement */
 .discussion::-webkit-scrollbar-button {
     display: none;
     width: 0;
     height: 0;
 }
-
-/* Confirmation de lecture des messages */
 
 .message-lu {
     align-self: flex-end;
@@ -510,7 +501,7 @@ body {
     border-bottom-left-radius: 4px;
 }
 
-/* ===== 06 · Photos ===== */
+/* Photos */
 
 .galerie {
     display: grid;
@@ -518,6 +509,14 @@ body {
     gap: 3px;
     width: 100%;
     margin-top: 12px;
+}
+
+.ecran-telephone .aide-galerie {
+    grid-column: 1 / -1;
+    margin-top: 12px;
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.45;
 }
 
 .galerie button,
@@ -598,7 +597,7 @@ body {
     border-radius: 50%;
 }
 
-/* ===== 07 · Notes ===== */
+/* Notes */
 
 .entete-notes button,
 .liste-notes small {
@@ -668,7 +667,7 @@ body {
     line-height: 1.45;
 }
 
-/* ===== 08 · Appels et messagerie vocale ===== */
+/* Appels et messagerie vocale */
 
 .onglets-appels {
     display: flex;
@@ -748,7 +747,7 @@ body {
     padding-bottom: 10px;
 }
 
-/* ===== 09 · Fenêtres d’enquête ===== */
+/* Fenêtres d’enquête */
 
 .fond-enquete {
     position: fixed;
@@ -783,8 +782,6 @@ body {
     animation: apparition-enquete 0.3s ease;
 }
 
-/* En-tête */
-
 .entete-enquete {
     display: flex;
     justify-content: space-between;
@@ -803,8 +800,6 @@ body {
     color: #999;
     font-size: 10px;
 }
-
-/* Contenu de la fenêtre */
 
 .contenu-enquete {
     display: flex;
@@ -844,8 +839,6 @@ body {
     white-space: pre-line;
 }
 
-/* Bouton */
-
 .pied-enquete {
     gap: 12px;
     display: flex;
@@ -876,8 +869,6 @@ body {
     box-shadow: 0 0 15px rgba(185, 28, 28, 0.4);
 }
 
-/* Animation d'ouverture */
-
 @keyframes apparition-enquete {
     from {
         opacity: 0;
@@ -905,8 +896,6 @@ body {
     box-shadow: none;
 }
 
-/* Confirmation de récupération */
-
 .confirmation-recuperation {
     margin-top: 20px;
     padding: 12px 0;
@@ -918,7 +907,7 @@ body {
     letter-spacing: 0.5px;
 }
 
-/* ===== 10 · Déverrouillage des archives ===== */
+/* Déverrouillage des archives */
 
 .formulaire-archives {
     margin-top: 25px;
@@ -964,7 +953,7 @@ body {
     margin-top: 12px;
 }
 
-/* ===== 11 · Introduction et journal ===== */
+/* Introduction et journal */
 
 .intro-enquete {
     position: fixed;
@@ -1042,10 +1031,38 @@ body {
     font-size: clamp(22px, 4vw, 36px);
 }
 
-.intro-titre p,.intro-briefing p,
-.intro-briefing li {
+.intro-titre p,
+.intro-briefing p {
     font-size: 19px;
     line-height: 1.55;
+}
+
+.intro-briefing h2 {
+    margin-top: 0;
+}
+
+.intro-briefing ol {
+    padding-left: 1.5em;
+}
+
+.intro-briefing li {
+    margin-bottom: 12px;
+    padding-left: 6px;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.intro-briefing strong,
+.intro-briefing li::marker {
+    color: #e0af82;
+}
+
+.intro-briefing small {
+    display: block;
+    border-top: 1px solid #63362c;
+    padding-top: 12px;
+    color: #cbbba9;
+    font-size: 15px;
 }
 
 .intro-journal img {
@@ -1056,7 +1073,7 @@ body {
     margin: auto;
 }
 
-/* ===== 12 · Fiches de police ===== */
+/* Fiches de police */
 
 .fiche-police {
     position: relative;
@@ -1212,7 +1229,7 @@ body {
     padding-top: 18px;
 }
 
-/* ===== 13 · Navigation, SMS et documents ===== */
+/* Navigation, SMS et documents */
 
 .onglets-fiches {
     display: flex;
@@ -1296,7 +1313,7 @@ body {
     background: #54241e;
 }
 
-/* ===== 14 · Adaptation aux petits écrans ===== */
+/* Adaptation aux petits écrans */
 
 @media (max-width: 550px) {
     .intro-contenu {
@@ -1319,5 +1336,210 @@ body {
     .fiche-entete,
     .fiche-pied {
         flex-wrap: wrap;
+    }
+}
+
+/* Dossier du trafic international */
+
+.trafic-fond {
+    background: rgba(9, 8, 7, .82);
+    backdrop-filter: blur(5px);
+}
+
+.document-trafic {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+}
+
+.signature-lotus {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.signature-lotus svg {
+    flex-shrink: 0;
+    color: #38291d;
+}
+
+.table-trafic {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 16px;
+}
+
+.table-trafic th,
+.table-trafic td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #987f5b;
+    text-align: left;
+}
+
+.table-trafic thead,
+.table-trafic tfoot {
+    background: #79552a15;
+}
+
+.table-trafic:not(.transfert-table) th:last-child,
+.table-trafic:not(.transfert-table) td:last-child {
+    text-align: right;
+}
+
+.signature-trafic {
+    font-style: italic;
+    font-size: 25px;
+    transform: rotate(-5deg);
+}
+
+.ligne-correspondance {
+    display: grid;
+    grid-template-columns: 52px 90px minmax(0, 1fr);
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #987f5b80;
+    line-height: 1.4;
+}
+
+.ligne-correspondance time {
+    color: #755c43;
+    font-variant-numeric: tabular-nums;
+}
+
+.fin-transcription {
+    font-size: 14px;
+    font-style: italic;
+    color: #755c43;
+}
+
+.transfert-identite {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.transfert-identite img {
+    width: 135px;
+    height: 145px;
+    object-fit: contain;
+}
+
+.transfert-identite h3 {
+    margin-top: 0;
+}
+
+@media (max-width: 550px) {
+    .ligne-correspondance {
+        grid-template-columns: 45px 1fr;
+    }
+
+    .ligne-correspondance span {
+        grid-column: 2;
+    }
+
+    .table-trafic {
+        font-size: 14px;
+    }
+
+    .transfert-identite img {
+        width: 90px;
+    }
+
+}
+
+/* Rapport final */
+
+.documents-enquete .acces-rapport {
+    background: #7c2d25;
+    border-color: #bc7360;
+    font-weight: bold;
+}
+
+.rapport {
+    width: min(720px, 94vw);
+    max-height: 94dvh;
+    padding: 0;
+    border: 1px solid #63362c;
+    background: #151210;
+    color: #e8e0d0;
+    font-family: "Times New Roman", Times, serif;
+    box-shadow: 0 20px 70px #000;
+}
+
+.rapport::backdrop {
+    background: rgba(9, 8, 7, .85);
+    backdrop-filter: blur(5px);
+}
+
+.rapport[open],
+.rapport form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.rapport .intro-entete button {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.rapport .fiche-police h2 {
+    margin-top: 8px;
+}
+
+.chronologie h3 {
+    color: #76352b;
+    font-size: 20px;
+}
+
+.chronologie h3:not(:first-child) {
+    border-top: 1px solid #987f5b;
+    margin-top: 28px;
+    padding-top: 20px;
+}
+
+.chronologie p {
+    margin: 10px 0;
+    font-size: 17px;
+}
+
+.rapport label {
+    display: block;
+    margin-top: 16px;
+    font-weight: bold;
+}
+
+.rapport select {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 8px;
+    font: normal 16px Georgia, serif;
+    color: #38291d;
+    background: #fff7dc85;
+    border: 1px solid #987f5b;
+}
+
+.rapport select:focus-visible {
+    outline: 2px solid #8d392f;
+}
+
+.rapport .intro-navigation {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 550px) {
+    .rapport .intro-navigation,
+    .rapport .intro-entete {
+        padding: 8px 12px;
+    }
+
+    .rapport .bouton-enquete {
+        flex: 1;
+        padding: 9px;
+        font-size: 13px;
     }
 }

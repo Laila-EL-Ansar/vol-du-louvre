@@ -25,7 +25,12 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
 ### Postgres+PostGIS
 
 - user: `postgres`, pass: `postgres`, base: `mydb`, port: `5432`
-- exécute `./db/init.sql` au premier démarrage (contruit une table points, avec 3 points)
+- Sur un volume PostgreSQL vierge, Docker exécute les scripts de `db/` dans cet ordre.
+  1. `init.sql` active PostGIS et crée la table d’exemple `points`.
+  2. `objets.sql` crée la table `objets` et ses cinq premières entrées.
+  3. `scenario_chine.sql` installe le scénario du dragon et ajoute le téléphone et le dossier.
+  4. `interactions.sql` configure les indices, les objets visibles et leur déblocage.
+- Un volume existant conserve ses données. Modifier ces fichiers ne met pas à jour une base déjà initialisée.
 
 ### pgadmin
 
@@ -73,8 +78,12 @@ docker compose up -d # en mode daemon
 
 # arrête la stack
 docker compose down
-docker compose down -v # supprime en plus les volumes
 ```
+
+Après le démarrage, ouvrez [la liste des objets de départ](http://localhost:1234/api/objets).
+Elle doit contenir le sceau impérial, le coffret en laque et le téléphone (identifiants 1, 2 et 6).
+
+**Attention** à l’option `-v` de `docker compose down`. Elle supprime aussi les volumes de PostgreSQL, pgAdmin et GeoServer.
 
 ## Sauvegarde
 

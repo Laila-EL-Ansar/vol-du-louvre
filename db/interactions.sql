@@ -10,12 +10,10 @@ UPDATE objets
 SET visible_depart = TRUE
 WHERE id IN (1, 2, 6);
 
+-- Coffret → manuscrit → archives → dossier → dragon.
 UPDATE objets SET objet_libere = 3 WHERE id = 2;
-
 UPDATE objets SET objet_libere = 4 WHERE id = 3;
-
 UPDATE objets SET objet_libere = 7 WHERE id = 4;
-
 UPDATE objets SET objet_libere = 5 WHERE id = 7;
 
 UPDATE objets

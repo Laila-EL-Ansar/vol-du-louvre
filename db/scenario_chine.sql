@@ -1,3 +1,4 @@
+-- Musée Cernuschi
 UPDATE objets
 SET nom = 'Sceau impérial',
     description = 'Un sceau ancien portant le symbole d’un dragon. Il pourrait permettre d’ouvrir un coffret.',
@@ -9,7 +10,7 @@ SET nom = 'Sceau impérial',
     objet_requis = NULL
 WHERE id = 1;
 
--- 2. Coffret en laque : Maison Loo
+-- Maison Loo
 
 UPDATE objets
 SET nom = 'Coffret en laque',
@@ -22,8 +23,7 @@ SET nom = 'Coffret en laque',
     objet_requis = 1
 WHERE id = 2;
 
-
--- 3. Manuscrit ancien : Musée Guimet
+-- Musée Guimet
 
 UPDATE objets
 SET nom = 'Manuscrit ancien',
@@ -36,8 +36,7 @@ SET nom = 'Manuscrit ancien',
     objet_requis = 2
 WHERE id = 3;
 
-
--- 4. Archives confidentielles : Musée Guimet
+-- Musée Guimet
 
 UPDATE objets
 SET nom = 'Archives confidentielles',
@@ -50,6 +49,7 @@ SET nom = 'Archives confidentielles',
     objet_requis = 3
 WHERE id = 4;
 
+-- Le téléphone et le dossier prennent les identifiants 6 et 7.
 INSERT INTO objets (
     nom, description, geom, type, zoom_min, icone, code
 )
@@ -76,11 +76,11 @@ VALUES (
     4
 );
 
-
+-- Maison Guimet
 UPDATE objets
 SET nom = 'Dragon de jade',
     description = 'Le précieux dragon de jade de la dynastie Ming dérobé au Louvre.',
-    geom = ST_SetSRID(ST_MakePoint(2.2940, 48.8645), 4326),
+    geom = ST_SetSRID(ST_MakePoint(2.2946, 48.8664), 4326),
     type = 'recuperation',
     zoom_min = 18,
     icone = 'dragon.png',
