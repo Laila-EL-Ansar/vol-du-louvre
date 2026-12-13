@@ -12,7 +12,7 @@
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-    <link rel="stylesheet" href="/style.css?v=22">
+    <link rel="stylesheet" href="/style.css?v=23">
 
 </head>
 
@@ -33,6 +33,21 @@
                         <h1>Le Vol du Louvre</h1>
                         <h2>Le Secret du Dragon de Jade</h2>
                         <p>Un chef-d'œuvre disparu. Un expert retrouvé mort.<br>Deux affaires. Une seule vérité.</p>
+                        <section class="bloc-hall-of-fame">
+                            <h3>Hall of Fame</h3>
+                            <p v-if="hallOfFame.length === 0">Aucune enquête résolue pour l'instant. Soyez le premier !</p>
+                            <table v-else class="hall-of-fame">
+                                <thead><tr><th>#</th><th>Enquêteur</th><th>Score</th><th>Temps</th></tr></thead>
+                                <tbody>
+                                    <tr v-for="(ligne, i) in hallOfFame" :key="i">
+                                        <td>{{ i + 1 }}</td>
+                                        <td>{{ ligne.pseudo }}<span v-if="ligne.triche" title="Carte de chaleur utilisée"> 🔥</span></td>
+                                        <td>{{ ligne.score }}</td>
+                                        <td>{{ formaterTemps(ligne.temps_secondes) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
                     </section>
                     <section v-else-if="etapeIntroduction === 1" class="intro-journal">
                         <img src="/images/documents/journal.png" alt="Article fictif : vol au Louvre et décès d'Alexandre Moreau">
@@ -249,6 +264,11 @@
 
             <h2>Inventaire</h2>
 
+            <p class="chrono-partie" v-if="debutPartie">
+                ⏱ {{ chronoAffiche }} · {{ erreurs }} erreur{{ erreurs > 1 ? 's' : '' }}
+                <span v-if="tricheUtilisee"> · triche</span>
+            </p>
+
             <p>{{ inventaire.length }}/4 pièces à conviction</p>
 
             <div class="grille-inventaire">
@@ -324,6 +344,29 @@
                         <div class="fiche-entete"><span>BRIGADE CRIMINELLE</span><span class="tampon-police">AFFAIRE RÉSOLUE</span></div>
                         <h2 id="titre-rapport">Le secret du Dragon de jade</h2>
                         <p class="fiche-reference">Rapport validé · 5 / 5</p>
+                        <section class="bloc-score">
+                            <h3>Votre score</h3>
+                            <p>Temps : {{ chronoAffiche }} · Erreurs : {{ erreurs }} · Triche : {{ tricheUtilisee ? 'oui' : 'non' }}</p>
+                            <form v-if="!resultatScore" @submit.prevent="enregistrerScore">
+                                <label>Votre nom d'enquêteur
+                                    <input v-model="pseudo" maxlength="20" required placeholder="Pseudo">
+                                </label>
+                                <button class="bouton-enquete" type="submit" :disabled="envoiScore">Entrer au Hall of Fame</button>
+                            </form>
+                            <p v-else class="fiche-observation">{{ resultatScore.score }} points · {{ resultatScore.rang }}<sup>e</sup> place au classement</p>
+                            <p v-if="erreurScore" role="alert">{{ erreurScore }}</p>
+                            <table v-if="resultatScore" class="hall-of-fame">
+                                <thead><tr><th>#</th><th>Enquêteur</th><th>Score</th><th>Temps</th></tr></thead>
+                                <tbody>
+                                    <tr v-for="(ligne, i) in hallOfFame" :key="i">
+                                        <td>{{ i + 1 }}</td>
+                                        <td>{{ ligne.pseudo }}<span v-if="ligne.triche" title="Carte de chaleur utilisée"> 🔥</span></td>
+                                        <td>{{ ligne.score }}</td>
+                                        <td>{{ formaterTemps(ligne.temps_secondes) }}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
                         <div class="chronologie">
                             <h3>Mercredi 9 décembre · Le dîner</h3>
                             <p>Sur la photo prise à 20 h 36, deux verres de vin. Dans la note qu’Alexandre écrit en rentrant, on découvre comment la soirée s’est terminée.</p>
@@ -799,6 +842,17 @@
                     reponsesRapport: ['', '', '', '', ''],
                     resultatRapport: null,
                     affaireResolue: false,
+                    // Chronomètre, erreurs et score (Hall of Fame)
+                    debutPartie: null,
+                    finPartie: null,
+                    maintenant: Date.now(),
+                    erreurs: 0,
+                    tricheUtilisee: false,
+                    pseudo: '',
+                    resultatScore: null,
+                    envoiScore: false,
+                    erreurScore: '',
+                    hallOfFame: [],
                     pisteLivraisonAffichee: false,
                     indexTrafic: 0,
                     titresTrafic: ['Registre financier', 'Correspondance interne', 'Bon de transfert'],
@@ -1180,7 +1234,21 @@ Creuser la piste financière.`
                 };
             },
 
+            // Au chargement de la page : Hall of Fame et horloge du chronomètre.
+            mounted() {
+                this.chargerHallOfFame();
+                setInterval(() => { this.maintenant = Date.now(); }, 1000);
+            },
+
             computed: {
+                // Secondes écoulées depuis le début de l'enquête (figé à la fin).
+                tempsEcoule() {
+                    if (!this.debutPartie) return 0;
+                    return Math.floor(((this.finPartie || this.maintenant) - this.debutPartie) / 1000);
+                },
+                chronoAffiche() {
+                    return this.formaterTemps(this.tempsEcoule);
+                },
                 dragonRetrouve() {
                     return this.inventaire.some(objet => Number(objet.id) === 5);
                 },
@@ -1197,6 +1265,51 @@ Creuser la piste financière.`
             },
 
             methods: {
+                // Affiche un nombre de secondes au format mm:ss.
+                formaterTemps(secondes) {
+                    const m = String(Math.floor(secondes / 60)).padStart(2, '0');
+                    const s = String(secondes % 60).padStart(2, '0');
+                    return m + ':' + s;
+                },
+
+                // GET /api/scores : top 10 affiché sur l'écran d'accueil et en fin de partie.
+                async chargerHallOfFame() {
+                    try {
+                        const reponse = await fetch('/api/scores');
+                        if (reponse.ok) this.hallOfFame = await reponse.json();
+                    } catch (erreur) {
+                        console.error(erreur);
+                    }
+                },
+
+                // POST /api/scores : le serveur calcule le score et renvoie le rang.
+                async enregistrerScore() {
+                    const pseudo = this.pseudo.trim();
+                    if (!pseudo || this.envoiScore || this.resultatScore) return;
+                    this.envoiScore = true;
+                    this.erreurScore = '';
+                    try {
+                        const reponse = await fetch('/api/scores', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({
+                                pseudo: pseudo,
+                                temps: this.tempsEcoule,
+                                erreurs: this.erreurs,
+                                triche: this.tricheUtilisee
+                            })
+                        });
+                        if (!reponse.ok) throw new Error('Enregistrement refusé');
+                        this.resultatScore = await reponse.json();
+                        await this.chargerHallOfFame();
+                    } catch (erreur) {
+                        console.error(erreur);
+                        this.erreurScore = "Le score n'a pas pu être enregistré. Réessayez.";
+                    } finally {
+                        this.envoiScore = false;
+                    }
+                },
+
                 ouvrirRapport() {
                     if (this.dragonRetrouve) this.$refs.rapport.showModal();
                 },
@@ -1206,12 +1319,14 @@ Creuser la piste financière.`
                         (question, i) => this.reponsesRapport[i] === question.solution
                     ).length;
                     if (this.resultatRapport < this.questionsRapport.length) {
+                        this.erreurs++;
                         this.$nextTick(() => {
                             const contenu = this.$refs.contenuRapport;
                             contenu.scrollTop = contenu.scrollHeight;
                         });
                         return;
                     }
+                    this.finPartie = Date.now();
                     this.affaireResolue = true;
                     // Point de raccordement pour le chronomètre et le classement.
                     window.dispatchEvent(new CustomEvent('enquete-terminee'));
@@ -1221,7 +1336,8 @@ Creuser la piste financière.`
                     this.enqueteCommencee = true;
                     this.etapeIntroduction = null;
                     this.$nextTick(() => map.invalidateSize());
-                    // Démarrer le chronomètre ici, après la lecture des documents.
+                    // Le chronomètre démarre une seule fois, après la lecture des documents.
+                    if (!this.debutPartie) this.debutPartie = Date.now();
                 },
                 ouvrirDossierTrafic() {
                     if (!this.inventaire.some(objet => Number(objet.id) === 7)) return;
@@ -1409,6 +1525,7 @@ Creuser la piste financière.`
                         } else {
                             this.erreurArchives =
                                 "Accès refusé. Ce n'est pas le bon code.";
+                            this.erreurs++;
 
                             this.codeArchives = "";
                         }
@@ -1544,6 +1661,7 @@ Creuser la piste financière.`
                         this.erreurPin = false;
                     } else {
                         this.erreurPin = true;
+                        this.erreurs++;
                     }
 
                     this.codePin = "";

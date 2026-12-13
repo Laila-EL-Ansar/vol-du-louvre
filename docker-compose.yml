@@ -22,6 +22,7 @@ services:
       - ./db/objets.sql:/docker-entrypoint-initdb.d/30-objets.sql:ro
       - ./db/scenario_chine.sql:/docker-entrypoint-initdb.d/40-scenario.sql:ro
       - ./db/interactions.sql:/docker-entrypoint-initdb.d/50-interactions.sql:ro
+      - ./db/scores.sql:/docker-entrypoint-initdb.d/60-scores.sql:ro
 
   pgadmin:
     image: dpage/pgadmin4

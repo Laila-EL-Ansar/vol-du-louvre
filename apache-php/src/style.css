@@ -1543,3 +1543,74 @@ body {
         font-size: 13px;
     }
 }
+
+/* ---- Chronomètre, score et Hall of Fame ---- */
+.chrono-partie {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    color: #e8e0d0;
+    background: #1a1a1a;
+    border-left: 3px solid #b91c1c;
+    padding: 8px 12px;
+}
+
+.bloc-hall-of-fame {
+    margin: 36px auto 0;
+    max-width: 520px;
+}
+
+.bloc-hall-of-fame h3,
+.bloc-score h3 {
+    color: #bf9360;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: normal;
+}
+
+.hall-of-fame {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+.hall-of-fame th,
+.hall-of-fame td {
+    padding: 6px 10px;
+    border-bottom: 1px solid #86654a66;
+    text-align: left;
+}
+
+.hall-of-fame th {
+    font-weight: normal;
+    color: #bf9360;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.bloc-score {
+    margin: 20px 0 28px;
+    padding: 16px 20px;
+    border: 2px dashed #7a1f1f;
+}
+
+.bloc-score h3 {
+    color: #7a1f1f;
+    margin-top: 0;
+}
+
+.bloc-score form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+}
+
+.bloc-score input {
+    display: block;
+    margin-top: 4px;
+    padding: 8px 10px;
+    font: inherit;
+    border: 1px solid #86654a;
+    background: #f6ecd2;
+}
