@@ -240,7 +240,13 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
 ### pgadmin
 
 - user: `admin@admin.com`, pass: `admin`
-- permet de se connecter à postgres si besoin (host `db`, port `5432`, user/pass, sans SSL)
+- paramètres de connexion au serveur PostgreSQL :
+  - Host : `db`
+  - Port : `5432`
+  - Base : `mydb`
+  - Utilisateur : `postgres`
+  - Mot de passe : `postgres`
+  - SSL : désactivé
 - http://localhost:5050
 
 ### GeoServer
