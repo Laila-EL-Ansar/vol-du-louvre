@@ -6,7 +6,9 @@ Réalisé par Fadila Hrird et Laila El Ansar.
 
 ## Présentation du projet
 
-Le Secret du Dragon de Jade est un escape game géographique se déroulant à Paris. Le joueur doit retrouver une antiquité chinoise dérobée au Louvre et élucider le meurtre d'Alexandre Moreau.
+Le Secret du Dragon de Jade est un escape game géographique se déroulant à Paris. Un dragon de jade disparaît d’une exposition temporaire au Louvre. Alexandre Moreau, chargé d’en vérifier la provenance, est retrouvé mort. Un SMS anonyme invite le joueur à examiner la copie du rapport de disparition laissée par Alexandre près de la pyramide.
+
+L’exposition, les personnages et les faits sont fictifs. Les lieux réels servent de décor à l’enquête.
 
 Le jeu repose sur l'exploration d'une carte interactive, la récupération d'objets, la résolution d'énigmes et l'analyse de pièces à conviction. Les lieux sélectionnés sont liés au patrimoine culturel chinois à Paris.
 
@@ -26,7 +28,7 @@ Vue.js met à jour dynamiquement l'interface et l'inventaire sans recharger la p
 
 Nous avons choisi de regrouper les quatre types d'objets dans une table unique `objets`, puisqu'ils possèdent plusieurs attributs communs : nom, description, géométrie, icône et niveau minimal de zoom.
 
-Le champ `type` détermine le comportement de chaque objet. Les champs `objet_requis` et `objet_libere` permettent de gérer les dépendances entre les objets. Le champ `visible_depart` détermine leur disponibilité au démarrage.
+Le champ `type` détermine le comportement de chaque objet. Les champs `objet_requis` et `objet_libere` permettent de gérer les dépendances entre les objets. Seul le rapport du Louvre possède `visible_depart = TRUE`. Comme il ouvre trois pistes, sa récupération déclenche dans `accueil.php` le chargement des objets 1, 2 et 6 via l’API.
 
 Les positions sont stockées sous forme de points dans le système WGS84 (EPSG:4326). Les fonctions PostGIS `ST_X()` et `ST_Y()` permettent d'extraire leur longitude et leur latitude.
 
@@ -81,6 +83,7 @@ Les coordonnées sont exprimées en degrés décimaux dans le système WGS84.
 
 | Objet | Lieu | Latitude | Longitude | Zoom min. |
 |---|---|---|---|---|
+| Rapport du Louvre | Pyramide du Louvre | 48.8606 | 2.3359 | 16 |
 | Sceau impérial | Musée Cernuschi | 48.8794 | 2.3126 | 17 |
 | Téléphone | Musée Cernuschi | 48.8793 | 2.3128 | 16 |
 | Coffret en laque | Maison Loo | 48.87675 | 2.30775 | 17 |
@@ -91,24 +94,26 @@ Les coordonnées sont exprimées en degrés décimaux dans le système WGS84.
 
 ### Ordre de résolution
 
-1. Récupérer le sceau impérial et le téléphone au musée Cernuschi.
-2. Déverrouiller le téléphone avec le code **1409**, correspondant au jour et au mois de naissance de la victime.
-3. Sélectionner le sceau dans l'inventaire et ouvrir le coffret à la Maison Loo.
-4. Consulter le manuscrit au musée Guimet pour découvrir le code **1368**.
-5. Déverrouiller les archives confidentielles avec ce code.
-6. Récupérer le dossier du trafic au Centre culturel de Chine.
-7. Consulter le bon de transfert pour localiser le dragon à la Maison Guimet.
-8. Récupérer le dragon et compléter le rapport final.
+1. Zoomer sur la pyramide du Louvre et récupérer le rapport. Relever la référence **HL-MING-063** sur le bordereau de retour. La note manuscrite mentionne le musée Cernuschi et la Maison Loo.
+2. Récupérer le sceau impérial et le téléphone au musée Cernuschi.
+3. Déverrouiller le téléphone avec le code **1409**, jour et mois de naissance d’Alexandre. Comparer les SMS de Mei Lin aux informations de la photo du 10 décembre à 18 h 32. Elle affirme être à Londres alors que la photo la situe à Paris.
+4. Sélectionner le sceau dans l'inventaire et ouvrir le coffret à la Maison Loo.
+5. Consulter le manuscrit au musée Guimet pour découvrir le code **1368**.
+6. Déverrouiller les archives confidentielles avec ce code.
+7. Récupérer le dossier au Centre culturel de Chine. Le registre identifie le financier et les échanges internes éclairent le rôle de Mei Lin.
+8. Comparer le bon de transfert au rapport du Louvre. Les deux portent la même référence, mais le dragon a été livré à la Maison Guimet au lieu de revenir au prêteur.
+9. Récupérer le dragon au 19, avenue d’Iéna, au zoom 18. Répondre aux six questions du rapport final. Les documents restent accessibles dans l’inventaire en cas d’erreur.
 
 ### Résolution de l'enquête
 
 - Meurtrier : Mei Lin.
 - Financier : Victor Laurent.
 - Mobile : empêcher la révélation du trafic d'antiquités.
-- Organisation criminelle : le Lotus Noir.
+- Organisation responsable du vol au Louvre : le Lotus Noir.
 - Localisation du dragon : Maison Guimet.
+- Référence commune au bordereau et au bon de transfert : **HL-MING-063**.
 
-Claire Dubois est à l'origine du SMS anonyme.
+Le réseau comptait revendre le dragon avec de faux certificats. Mei Lin a agi seule pour empêcher Alexandre de prévenir la police. Victor Laurent finançait le trafic sans avoir commandité le meurtre. Claire Dubois est à l’origine du SMS anonyme.
 
 Fond cartographique : © OpenStreetMap contributors.
 
@@ -149,6 +154,7 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
   2. `objets.sql` crée la table `objets` et ses cinq premières entrées.
   3. `scenario_chine.sql` installe le scénario du dragon et ajoute le téléphone et le dossier.
   4. `interactions.sql` configure les indices, les objets visibles et leur déblocage.
+  5. `louvre.sql` ajoute le huitième objet et fait du Louvre le point de départ.
 - Un volume existant conserve ses données. Modifier ces fichiers ne met pas à jour une base déjà initialisée.
 
 ### pgadmin
@@ -200,9 +206,32 @@ docker compose down
 ```
 
 Après le démarrage, ouvrez [la liste des objets de départ](http://localhost:1234/api/objets).
-Elle doit contenir le sceau impérial, le coffret en laque et le téléphone (identifiants 1, 2 et 6).
+Elle doit contenir uniquement le rapport du Louvre (identifiant 8).
+
+### Mise à jour d’une base existante à sept objets
+
+Si l’API renvoie encore les objets 1, 2 et 6, exécutez uniquement le script suivant depuis la racine du dépôt, avec le service `db` démarré. Dans PowerShell, utilisez ces deux lignes.
+
+```powershell
+docker compose cp ./db/louvre.sql db:/tmp/louvre.sql
+docker compose exec -T db psql -v ON_ERROR_STOP=1 -U postgres -d mydb -f /tmp/louvre.sql
+```
+
+Le script conserve les sept objets, ajoute le rapport sans doublon et modifie la visibilité initiale. Rechargez la page pour démarrer la nouvelle enquête.
 
 **Attention** à l’option `-v` de `docker compose down`. Elle supprime aussi les volumes de PostgreSQL, pgAdmin et GeoServer.
+
+## Musique et bruitages
+
+La musique démarre à l’ouverture du dossier. La note de musique permet de la couper
+indépendamment des bruitages. Son volume baisse pendant les messages vocaux.
+
+Musique d’ambiance — Alex Morgan, *Noir Jazz Detective Midnight Mystery* (Pixabay, 587403).
+
+L’icône du haut-parleur active ou coupe les effets sonores sans modifier les messages vocaux.
+Le navigateur conserve ce choix localement. Les effets de Kenney proviennent des collections
+[Interface Sounds](https://kenney.nl/assets/interface-sounds) et [RPG Audio](https://kenney.nl/assets/rpg-audio),
+sous licence [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 ## Sauvegarde
 

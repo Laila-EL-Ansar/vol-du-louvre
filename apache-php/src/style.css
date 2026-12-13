@@ -40,6 +40,43 @@ body {
     overflow-y: auto;
 }
 
+.entete-inventaire {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.reglages-son {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+}
+
+.intro-entete:has(.reglages-son) {
+    flex-wrap: wrap;
+}
+
+.bouton-son {
+    display: grid;
+    place-items: center;
+    flex: 0 0 36px;
+    height: 36px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #63362c;
+    border-radius: 50%;
+    color: #e0af82;
+    cursor: pointer;
+}
+
+.bouton-son:hover {
+    background: #54241e;
+}
+
+.bouton-son[aria-pressed="false"] {
+    color: #aaa;
+}
+
 #inventaire h2 {
     color: #e53935;
     text-transform: uppercase;
@@ -1478,7 +1515,7 @@ body {
     min-height: 0;
 }
 
-.rapport .intro-entete button {
+.rapport .intro-entete > button {
     background: transparent;
     border: 0;
     color: inherit;

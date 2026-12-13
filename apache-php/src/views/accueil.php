@@ -12,7 +12,7 @@
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-    <link rel="stylesheet" href="/style.css?v=22">
+    <link rel="stylesheet" href="/style.css?v=24">
 
 </head>
 
@@ -26,6 +26,7 @@
                 <header class="intro-entete">
                     <span>AFFAIRE N° 2026-1210</span>
                     <span>CONFIDENTIEL</span>
+                    <bouton-son></bouton-son>
                 </header>
                 <div class="intro-contenu" :key="etapeIntroduction">
                     <section v-if="etapeIntroduction === 0" class="intro-titre">
@@ -47,7 +48,7 @@
                         <h2>Rapport préliminaire</h2>
                         <p class="fiche-reference">AFFAIRE N° 2026-1210 · 11 DÉCEMBRE 2026</p>
                         <h3>Objet de l'enquête</h3>
-                        <p>Disparition d'un dragon de jade de la dynastie Ming et décès suspect d'Alexandre Moreau, expert en antiquités asiatiques.</p>
+                        <p>Un dragon de jade de la dynastie Ming a disparu de l’exposition temporaire du Louvre. Alexandre Moreau, chargé d’en vérifier la provenance, a été retrouvé mort.</p>
                         <h3>Premières constatations</h3>
                         <p>La victime a été retrouvée sans vie dans la soirée du 10 décembre. Son téléphone et plusieurs documents professionnels sont introuvables. Un lien entre les deux affaires est envisagé, sans être établi à ce stade.</p>
                         <h3>Personnes à entendre</h3>
@@ -105,19 +106,19 @@
                         <p>VENDREDI 11 DÉCEMBRE — 08:37</p>
                         <h2>Numéro inconnu</h2>
                         <div>Alexandre savait qu'il prenait des risques.</div>
-                        <div>Si vous voulez comprendre ce qui lui est arrivé, commencez par le musée Cernuschi. Il y a laissé quelque chose.</div>
+                        <div>Commencez au Louvre, près de la pyramide. Alexandre a laissé une note sur sa copie du rapport de disparition.</div>
                         <div>Je ne peux pas vous en dire plus. Soyez prudent.</div>
                     </section>
                     <section v-else class="intro-briefing">
                         <h2>Votre mission</h2>
                             <p>Un dragon de jade a disparu du Louvre. Alexandre Moreau enquêtait sur la provenance de plusieurs antiquités quand il a été tué. Retrouvez le dragon, identifiez le meurtrier et établissez son mobile.</p>
                         <ol>
-                            <li><strong>Suivez le SMS anonyme.</strong> Sur la carte de Paris, cherchez le musée Cernuschi, au bord du parc Monceau. Zoomez sur le quartier jusqu’à voir les premiers objets.</li>
+                            <li><strong>Suivez le SMS anonyme.</strong> Cherchez le Louvre sur la rive droite de la Seine, à l’est du jardin des Tuileries. Zoomez sur la pyramide et ouvrez le rapport.</li>
                             <li><strong>Examinez les objets.</strong> Cliquez sur une icône. Si vous ramassez un objet, il quitte la carte et rejoint l’inventaire à gauche. Cliquez dessus pour le consulter ou le sélectionner.</li>
                             <li><strong>Ouvrez les serrures.</strong> Si un objet vous semble utile, sélectionnez-le dans l’inventaire, puis cliquez sur ce que vous voulez ouvrir sur la carte. Si un code est demandé, cherchez quatre chiffres dans les indices.</li>
                             <li><strong>Remontez la piste.</strong> Chaque découverte peut faire apparaître un nouvel objet ailleurs dans Paris. Repérez les lieux mentionnés et zoomez sur place, même si vous y êtes déjà passé.</li>
                         </ol>
-                        <p>Une fois le dragon retrouvé, vous devrez répondre à cinq questions. Vous pourrez revenir aux indices avant de rendre votre rapport.</p>
+                        <p>Une fois le dragon retrouvé, vous devrez répondre à six questions. Vous pourrez revenir aux indices avant de rendre votre rapport.</p>
                         <small>Le journal, le dossier de police, les fiches et le SMS restent accessibles sous « Documents » dans l’inventaire.</small>
                     </section>
                 </div>
@@ -134,6 +135,37 @@
                 <small class="intro-fiction">Jeu de fiction pédagogique. Les portraits illustrent des personnages fictifs ; les personnes réelles représentées et les institutions citées ne sont pas associées aux événements inventés.</small>
             </div>
         </section>
+
+        <dialog ref="rapportLouvre" class="rapport" aria-labelledby="titre-louvre">
+            <header class="intro-entete">
+                <span>LOUVRE · COPIE DE TRAVAIL</span>
+                <bouton-son></bouton-son>
+                <button aria-label="Fermer" @click="$refs.rapportLouvre.close()">✕</button>
+            </header>
+            <div class="intro-contenu">
+                <article class="fiche-police">
+                    <h2 id="titre-louvre">Rapport de disparition</h2>
+                    <p class="fiche-reference">Exposition temporaire · Les jades des Ming</p>
+                    <div class="transfert-identite">
+                        <img src="/images/dragon.png" alt="Dragon de jade avant sa disparition">
+                        <div>
+                            <h3>Dragon de jade</h3>
+                            <p>Chine, dynastie Ming<br>Inventaire de l’exposition <strong>DJ-142</strong></p>
+                        </div>
+                    </div>
+                    <h3>Constat du service de sécurité</h3>
+                    <p>La vitrine est vide. Le registre mentionne un retour de l’œuvre au prêteur. Contacté ce matin, celui-ci affirme n’avoir demandé aucun retour et n’avoir rien reçu.</p>
+                    <p>Un bordereau portant la référence <strong>HL-MING-063</strong> est agrafé à la place du formulaire de prêt. Aucun autre document de l’exposition ne porte ce préfixe.</p>
+                    <h3>Intervenants</h3>
+                    <p>Mei Lin a préparé les notices de l’exposition. Alexandre Moreau devait vérifier les certificats. Laurent Patrimoine, la société de Victor Laurent, a financé une partie de l’exposition.</p>
+                    <p class="fiche-observation">« Retrouver l’autre exemplaire du bordereau. J’ai laissé le sceau au musée Cernuschi, près du parc Monceau. Son empreinte correspond au coffret de la Maison Loo, rue de Courcelles. » — A. Moreau</p>
+                </article>
+            </div>
+            <footer class="intro-navigation">
+                <small>Document fictif · Affaire 2026-1210</small>
+                <button class="bouton-enquete" @click="$refs.rapportLouvre.close()">Retour à la carte</button>
+            </footer>
+        </dialog>
 
         <!-- Dossier du trafic -->
         <section v-if="dossierTraficOuvert" class="intro-enquete trafic-fond" role="dialog" aria-modal="true" aria-label="Dossier du trafic international" @click.self="dossierTraficOuvert = false">
@@ -247,9 +279,12 @@
         <!-- Inventaire -->
         <aside id="inventaire">
 
-            <h2>Inventaire</h2>
+            <div class="entete-inventaire">
+                <h2>Inventaire</h2>
+                <bouton-son></bouton-son>
+            </div>
 
-            <p>{{ inventaire.length }}/4 pièces à conviction</p>
+            <p>{{ inventaire.length }}/5 pièces à conviction</p>
 
             <div class="grille-inventaire">
 
@@ -292,6 +327,7 @@
         <dialog ref="rapport" class="rapport" aria-labelledby="titre-rapport">
             <header class="intro-entete">
                 <span>AFFAIRE N° 2026-1210</span>
+                <bouton-son></bouton-son>
                 <button type="button" aria-label="Fermer le rapport" @click="$refs.rapport.close()">✕</button>
             </header>
             <form v-if="!affaireResolue" @submit.prevent="validerRapport">
@@ -323,7 +359,7 @@
                     <article class="fiche-police">
                         <div class="fiche-entete"><span>BRIGADE CRIMINELLE</span><span class="tampon-police">AFFAIRE RÉSOLUE</span></div>
                         <h2 id="titre-rapport">Le secret du Dragon de jade</h2>
-                        <p class="fiche-reference">Rapport validé · 5 / 5</p>
+                        <p class="fiche-reference">Rapport validé · {{ resultatRapport }} / {{ questionsRapport.length }}</p>
                         <div class="chronologie">
                             <h3>Mercredi 9 décembre · Le dîner</h3>
                             <p>Sur la photo prise à 20 h 36, deux verres de vin. Dans la note qu’Alexandre écrit en rentrant, on découvre comment la soirée s’est terminée.</p>
@@ -360,10 +396,12 @@
                             <p>À 21 h 51, Claire laisse à son tour un message. Elle s’excuse d’être partie du restaurant. Elle supplie Alexandre de la rappeler. Il ne l’entendra jamais.</p>
 
                             <h3>Vendredi 11 décembre · 8 h 37</h3>
-                            <p class="fiche-observation">« Si vous voulez comprendre ce qui lui est arrivé, commencez par le musée Cernuschi. Il y a laissé quelque chose. »</p>
+                            <p class="fiche-observation">« Commencez au Louvre, près de la pyramide. Alexandre a laissé une note sur sa copie du rapport de disparition. »</p>
                             <p>Ce matin-là, <strong>c’est Claire qui vous écrit</strong>. Elle connaissait le danger que représentait le Lotus Noir. Au dîner, elle avait essayé de retenir Alexandre le temps de le mettre à l’abri. Désormais, elle veut que quelqu’un retrouve ses preuves.</p>
-                            <p>À Cernuschi, vous avez retrouvé le sceau impérial. Il ouvrait le coffret de la Maison Loo. À l’intérieur, un fragment vous a conduit au musée Guimet, où le manuscrit vous a donné l’année que Claire avait soufflée à Alexandre. <strong>1368.</strong></p>
+                            <p>Sur le rapport du Louvre, la note d’Alexandre vous a conduit au musée Cernuschi. Le sceau impérial ouvrait le coffret de la Maison Loo. À l’intérieur, un fragment désignait le musée Guimet. Le manuscrit y révélait l’année que Claire avait soufflée à Alexandre. <strong>1368.</strong></p>
                             <p>Les archives ainsi ouvertes vous ont guidé jusqu’au Centre culturel de Chine. Là, parmi les comptes et les échanges du réseau, un bon de transfert indiquait un dépôt temporaire au 19, avenue d’Iéna. C’est à la <strong>Maison Guimet</strong> que vous avez retrouvé le dragon intact.</p>
+                            <h3>Le faux retour au prêteur</h3>
+                            <p>Posez les deux documents côte à côte. Au Louvre, le bordereau <strong>HL-MING-063</strong> annonçait un retour au prêteur. Sur le bon du Lotus Noir, la même référence désigne la livraison à la Maison Guimet. Le réseau a organisé le vol pour revendre le dragon avec de faux papiers. En remontant la piste des certificats, Alexandre avait découvert comment les œuvres volées réapparaissaient sur le marché.</p>
                             <p class="fiche-observation">À 21 h 31, Mei Lin avait écrit que les documents ne seraient jamais transmis. Ils sont désormais joints à votre rapport.</p>
                         </div>
                     </article>
@@ -743,6 +781,7 @@
                                     <strong>{{ appel.nom }}</strong>
                                     <small>{{ appel.date }} décembre 2026 à {{ appel.heure }}</small>
                                     <audio controls preload="metadata" :src="appel.audio" @play="pauseAutresMessages"
+                                           @pause="finMessage" @ended="finMessage" @vue:before-unmount="finMessage"
                                            :aria-label="'Message de ' + appel.nom"></audio>
                                     <details>
                                         <summary>Transcription</summary>
@@ -761,6 +800,81 @@
     </div>
 
     <script>
+
+        const musiqueActive = Vue.ref(true);
+        const musique = new Audio();
+        musique.preload = 'none';
+        musique.src = '/audio/midnight-mystery.mp3';
+        musique.loop = true;
+        musique.volume = 0;
+        let musiqueDemarree = false;
+        let fondu;
+
+        try {
+            musiqueActive.value = localStorage.getItem('louvre.musique') !== 'non';
+        } catch {
+            // Le réglage reste disponible pendant la partie.
+        }
+
+        function ajusterMusique() {
+            cancelAnimationFrame(fondu);
+            if (!musiqueActive.value || document.hidden) {
+                musique.pause();
+                musique.volume = 0;
+                return;
+            }
+            if (!musiqueDemarree) return;
+            if (musique.paused) {
+                musique.play().catch(erreur => {
+                    if (erreur.name !== 'AbortError') musiqueActive.value = false;
+                });
+            }
+            const vocal = [...document.querySelectorAll('.journal-appels audio')].some(a => !a.paused);
+            const cible = vocal ? 0.015 : 0.12;
+            const depart = musique.volume;
+            const debut = performance.now();
+            function transition(temps) {
+                const progression = Math.max(0, Math.min(1, (temps - debut) / (vocal ? 150 : 900)));
+                musique.volume = depart + (cible - depart) * progression;
+                if (progression < 1) fondu = requestAnimationFrame(transition);
+            }
+            fondu = requestAnimationFrame(transition);
+        }
+
+        document.addEventListener('visibilitychange', ajusterMusique);
+
+        const effetsActifs = Vue.ref(true);
+        const lecteurEffets = new Audio();
+        const effets = {
+            dossier: ['bookOpen', 0.32],
+            page: ['bookFlip1', 0.22],
+            coffret: ['metalLatch', 0.32],
+            selection: ['click_001', 0.18],
+            sms: ['confirmation_001', 0.28],
+            erreur: ['error_004', 0.18],
+            telephone: ['select_002', 0.24],
+            indice: ['pluck_001', 0.28],
+            dragon: ['glass_002', 0.36],
+            resolution: ['confirmation_004', 0.36]
+        };
+
+        try {
+            effetsActifs.value = localStorage.getItem('louvre.effets') !== 'non';
+        } catch {
+            // Le jeu reste utilisable si le navigateur bloque le stockage.
+        }
+
+        function jouerEffet(nom) {
+            if (!effetsActifs.value || document.hidden) return;
+            if ([...document.querySelectorAll('.journal-appels audio')].some(audio => !audio.paused)) return;
+
+            const [fichier, volume] = effets[nom];
+            lecteurEffets.volume = volume;
+            lecteurEffets.src = '/audio/effets/' + fichier + '.ogg';
+            lecteurEffets.play().catch(() => {
+                // Certains navigateurs refusent la lecture avant le premier clic.
+            });
+        }
 
         const app = Vue.createApp({
             data() {
@@ -786,7 +900,7 @@
                             solution: 'Empêcher la révélation du trafic'
                         },
                         {
-                            libelle: 'Quelle organisation était impliquée ?',
+                            libelle: 'Quelle organisation a orchestré le vol au Louvre ?',
                             choix: ['Le Dragon d’or', 'Le Lotus Noir', 'Le Cercle de jade'],
                             solution: 'Le Lotus Noir'
                         },
@@ -794,9 +908,14 @@
                             libelle: 'Où le dragon était-il caché ?',
                             choix: ['Musée Guimet', 'Maison Loo', 'Maison Guimet', 'Musée Cernuschi'],
                             solution: 'Maison Guimet'
+                        },
+                        {
+                            libelle: 'Quelle référence relie le bordereau du Louvre au bon de transfert ?',
+                            choix: ['HL-026', 'HL-MING-063', 'DJ-142', 'HL-057'],
+                            solution: 'HL-MING-063'
                         }
                     ],
-                    reponsesRapport: ['', '', '', '', ''],
+                    reponsesRapport: ['', '', '', '', '', ''],
                     resultatRapport: null,
                     affaireResolue: false,
                     pisteLivraisonAffichee: false,
@@ -1180,6 +1299,19 @@ Creuser la piste financière.`
                 };
             },
 
+            watch: {
+                etapeIntroduction(etape) {
+                    if (etape === 4) jouerEffet('sms');
+                    else if (etape !== null) jouerEffet(etape === 1 ? 'dossier' : 'page');
+                },
+                indexFiche() {
+                    if (this.etapeIntroduction === 3) jouerEffet('page');
+                },
+                indexTrafic() {
+                    if (this.dossierTraficOuvert) jouerEffet('page');
+                }
+            },
+
             computed: {
                 dragonRetrouve() {
                     return this.inventaire.some(objet => Number(objet.id) === 5);
@@ -1213,10 +1345,15 @@ Creuser la piste financière.`
                         return;
                     }
                     this.affaireResolue = true;
+                    jouerEffet('resolution');
                     // Point de raccordement pour le chronomètre et le classement.
                     window.dispatchEvent(new CustomEvent('enquete-terminee'));
                 },
                 avancerIntroduction() {
+                    if (!musiqueDemarree) {
+                        musiqueDemarree = true;
+                        ajusterMusique();
+                    }
                     if (this.etapeIntroduction < 5) { this.etapeIntroduction++; return; }
                     this.enqueteCommencee = true;
                     this.etapeIntroduction = null;
@@ -1227,6 +1364,7 @@ Creuser la piste financière.`
                     if (!this.inventaire.some(objet => Number(objet.id) === 7)) return;
                     this.indexTrafic = 0;
                     this.dossierTraficOuvert = true;
+                    jouerEffet('dossier');
                 },
                 terminerDossierTrafic() {
                     this.dossierTraficOuvert = false;
@@ -1249,10 +1387,15 @@ Creuser la piste financière.`
                 },
 
                 pauseAutresMessages(event) {
+                    lecteurEffets.pause();
                     const journal = event.target.closest('.journal-appels');
                     for (const lecteur of journal.querySelectorAll('audio')) {
                         if (lecteur !== event.target) lecteur.pause();
                     }
+                    ajusterMusique();
+                },
+                finMessage() {
+                    this.$nextTick(ajusterMusique);
                 },
                 choisirPhoto(index) {
                     this.indexPhoto = index;
@@ -1270,6 +1413,12 @@ Creuser la piste financière.`
                 },
 
                 afficherFenetre(titre, texte, image = "", type = "indice") {
+                    if (type === 'dragon') jouerEffet('dragon');
+                    else if (type === 'recuperation') jouerEffet('indice');
+                    else if (type === 'decouverte') {
+                        if (image === 'coffret.png') jouerEffet('coffret');
+                        else jouerEffet(image === 'archives.png' ? 'dossier' : 'indice');
+                    }
                     this.fenetreEnquete = {
                         ouverte: true,
                         titre: titre,
@@ -1407,6 +1556,7 @@ Creuser la piste financière.`
                             this.codeArchives = "";
                             this.objetVerrouille = null;
                         } else {
+                            jouerEffet('erreur');
                             this.erreurArchives =
                                 "Accès refusé. Ce n'est pas le bon code.";
 
@@ -1505,7 +1655,10 @@ Creuser la piste financière.`
                         return;
                     }
 
-                    if (Number(objet.id) === 6) {
+                    if (Number(objet.id) === 8) {
+                        this.$refs.rapportLouvre.showModal();
+                        jouerEffet('dossier');
+                    } else if (Number(objet.id) === 6) {
                         this.telephoneOuvert = true;
                     } else if (Number(objet.id) === 7) {
                         this.ouvrirDossierTrafic();
@@ -1515,6 +1668,7 @@ Creuser la piste financière.`
                             this.objetSelectionne = null;
                         } else {
                             this.objetSelectionne = objet;
+                            jouerEffet('selection');
                         }
                     }
                 },
@@ -1539,16 +1693,66 @@ Creuser la piste financière.`
 
                 verifierCode() {
                     if (this.codePin === "1409") {
+                        jouerEffet('telephone');
                         this.telephoneDeverrouille = true;
 
                         this.erreurPin = false;
                     } else {
                         this.erreurPin = true;
+                        jouerEffet('erreur');
                     }
 
                     this.codePin = "";
                 }
             }
+        });
+
+        app.component('bouton-son', {
+            setup() {
+                function basculer() {
+                    effetsActifs.value = !effetsActifs.value;
+                    if (effetsActifs.value) jouerEffet('selection');
+                    else lecteurEffets.pause();
+                    try {
+                        localStorage.setItem('louvre.effets', effetsActifs.value ? 'oui' : 'non');
+                    } catch {
+                        // La préférence ne sera conservée que pour cette partie.
+                    }
+                }
+                function basculerMusique() {
+                    musiqueActive.value = !musiqueActive.value;
+                    musiqueDemarree = true;
+                    ajusterMusique();
+                    try {
+                        localStorage.setItem('louvre.musique', musiqueActive.value ? 'oui' : 'non');
+                    } catch {
+                        // Le stockage local est facultatif.
+                    }
+                }
+                return { effetsActifs, basculer, musiqueActive, basculerMusique };
+            },
+            template: `<div class="reglages-son">
+            <button type="button" class="bouton-son" @click="basculerMusique"
+                aria-label="Musique d’ambiance" :aria-pressed="musiqueActive"
+                :title="musiqueActive ? 'Couper la musique' : 'Activer la musique'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 17V6l11-3v11M9 10l11-3"/>
+                    <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/>
+                    <ellipse cx="17" cy="14.5" rx="3" ry="2.5"/>
+                    <path v-if="!musiqueActive" d="M3 3l18 18"/>
+                </svg>
+            </button>
+            <button type="button" class="bouton-son" @click="basculer"
+                aria-label="Effets sonores" :aria-pressed="effetsActifs"
+                :title="effetsActifs ? 'Couper les bruitages' : 'Activer les bruitages'">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 9h4l5-4v14l-5-4H3z"/>
+                    <path v-if="effetsActifs" d="M16 8q4 4 0 8M19 5q7 7 0 14"/>
+                    <path v-else d="M16 9l6 6m0-6-6 6"/>
+                </svg>
+            </button></div>`
         });
 
         const jeu = app.mount('#app');
@@ -1606,6 +1810,10 @@ Creuser la piste financière.`
 
                         const details = await response.json();
 
+                        if (Number(objet.id) === 8) {
+                            await Promise.all([1, 2, 6].map(chargerObjet));
+                        }
+
                         if (details.objet_libere !== null) {
                             await chargerObjet(details.objet_libere);
                         }
@@ -1618,7 +1826,9 @@ Creuser la piste financière.`
 
                         actualiserMarqueurs();
 
-                        if (Number(objet.id) === 1) {
+                        if (Number(objet.id) === 8) {
+                            jeu.ouvrirObjet(details);
+                        } else if (Number(objet.id) === 1) {
                             jeu.afficherFenetre(
                                 "Un symbole impérial",
                                 "Un ancien sceau impérial... Sa base présente un motif particulièrement travaillé. Pourquoi Alexandre s'intéressait-il à cet objet ? Je ferais mieux de le garder.",
