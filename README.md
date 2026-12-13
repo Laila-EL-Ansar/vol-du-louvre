@@ -8,9 +8,7 @@ Réalisé par Fadila Hrird et Laila El Ansar.
 
 Le Secret du Dragon de Jade est un escape game géographique se déroulant à Paris. Un dragon de jade disparaît d’une exposition temporaire au Louvre. Alexandre Moreau, chargé d’en vérifier la provenance, est retrouvé mort. Un SMS anonyme invite le joueur à examiner la copie du rapport de disparition laissée par Alexandre près de la pyramide.
 
-L’exposition, les personnages et les faits sont fictifs. Les lieux réels servent de décor à l’enquête.
-
-Le jeu repose sur l'exploration d'une carte interactive, la récupération d'objets, la résolution d'énigmes et l'analyse de pièces à conviction. Les lieux sélectionnés sont liés au patrimoine culturel chinois à Paris.
+Le jeu repose sur l'exploration d'une carte interactive, la récupération d'objets, la résolution d'énigmes et l'analyse de pièces à conviction. Les lieux sélectionnés sont en lien avec le patrimoine culturel chinois à Paris.
 
 ## Architecture de l'application
 
@@ -19,10 +17,6 @@ L'application repose sur une architecture client-serveur :
 - Front-end : HTML, CSS, JavaScript, Vue.js et Leaflet.
 - Back-end : PHP et FlightPHP.
 - Base de données : PostgreSQL/PostGIS.
-
-Le client communique avec l'API à l'aide de requêtes Fetch. Le serveur interroge la base de données et renvoie les résultats au format JSON.
-
-Vue.js met à jour dynamiquement l'interface et l'inventaire sans recharger la page.
 
 ## Base de données
 
@@ -50,7 +44,7 @@ La vérification du code des archives est réalisée côté serveur. Les requêt
 
 Nous avons choisi Leaflet pour sa simplicité d'utilisation et ses fonctionnalités adaptées au projet : gestion des marqueurs, des événements de clic et des niveaux de zoom.
 
-Le fond OpenStreetMap est assombri à l'aide d'un filtre CSS pour correspondre à l'ambiance policière du jeu.
+Le fond OpenStreetMap est assombri à l'aide d'un filtre CSS pour l'ambiance du jeu.
 
 Les marqueurs sont créés dynamiquement à partir des données de l'API. Leur visibilité dépend du niveau de zoom et de la progression du joueur. Les icônes ont une taille de 75 × 75 pixels et une ancre centrale.
 
@@ -118,8 +112,6 @@ Le réseau comptait revendre le dragon avec de faux certificats. Mei Lin a agi s
 Fond cartographique : © OpenStreetMap contributors.
 
 ---
-
-
 
 
 ## Environnement Docker et déploiement
