@@ -45,6 +45,8 @@ services:
       - "8080:8080"
     volumes:
       - geoserver_data:/opt/geoserver/data_dir
+      # Espace de travail "louvre" (entrepôt, couche, style) versionné dans le dépôt
+      - ./geoserver-workspaces:/opt/geoserver/data_dir/workspaces
 
   gdal:
     image: ghcr.io/osgeo/gdal:alpine-small-latest

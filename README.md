@@ -37,6 +37,8 @@ Les positions sont stockées sous forme de points dans le système WGS84 (EPSG:4
 | GET | `/api/objets` | Récupération des objets disponibles initialement |
 | GET | `/api/objets/N` | Informations détaillées d'un objet |
 | POST | `/api/objets/N/verifier-code` | Vérification du code d'un objet verrouillé |
+| GET | `/api/scores` | Top 10 des meilleurs scores (Hall of Fame) |
+| POST | `/api/scores` | Enregistrement du score d'une partie terminée |
 
 Les résultats sont transmis au format JSON. Nous avons choisi de transmettre séparément la latitude et la longitude plutôt que d'utiliser du GeoJSON, car tous nos objets sont ponctuels.
 
@@ -72,6 +74,67 @@ Afin de rendre l'enquête immersive, nous avons ajouté :
 - La localisation cartographique d'une photographie à partir de coordonnées GPS fictives.
 - Un dossier du trafic international contenant des pièces à conviction.
 - Un rapport final et la résolution de l'affaire.
+
+## Scores et Hall of Fame
+
+### Table `scores`
+
+Créée par `db/scores.sql`, chargé automatiquement au premier démarrage de Docker.
+
+| Colonne | Type | Rôle |
+|---|---|---|
+| `id` | SERIAL | Identifiant |
+| `pseudo` | VARCHAR(20) | Nom du joueur |
+| `temps_secondes` | INTEGER | Durée de l'enquête |
+| `erreurs` | INTEGER | Nombre de mauvais codes et de rapports faux |
+| `triche` | BOOLEAN | Carte de chaleur affichée pendant la partie |
+| `score` | INTEGER | Score calculé par l'API |
+| `date_partie` | TIMESTAMP | Date d'enregistrement |
+
+Nous conservons le temps, les erreurs et la triche en plus du score : chaque score peut ainsi être expliqué, et la formule pourrait être recalculée si elle changeait. Des contraintes `CHECK` refusent les valeurs négatives, et un index sur `(score DESC, temps_secondes)` accélère la lecture du top 10.
+
+### Calcul du score
+
+```
+score = 10 000 − 5 × secondes − 250 × erreurs − 1 500 si triche
+```
+
+Le score ne descend jamais sous 0. À score égal, le joueur le plus rapide est classé devant.
+
+- **Le temps** est la mesure principale : le chronomètre démarre quand le joueur clique sur « Démarrer l'enquête », après la lecture des documents d'introduction, et s'arrête quand le rapport final est juste.
+- **Une erreur** est comptée pour chaque mauvais code du téléphone, chaque mauvais code des archives et chaque rapport final validé avec des réponses fausses. Cela pénalise les essais au hasard.
+- **La triche** coûte 1 500 points dès que la carte de chaleur a été affichée une fois, même si elle est masquée ensuite.
+
+**Le score est calculé côté serveur**, dans `index.php`. Le client n'envoie que le pseudo, le temps, le nombre d'erreurs et la triche : un joueur ne peut pas envoyer directement un score de son choix. L'API vérifie aussi les données reçues (pseudo de 1 à 20 caractères, entiers positifs) et utilise `pg_query_params()` contre les injections SQL. Les valeurs renvoyées par PostgreSQL étant du texte, elles sont converties en vrais nombres et booléens avant l'encodage JSON.
+
+### Affichage
+
+- **Page d'accueil :** le Hall of Fame (top 10) est chargé par `fetch('/api/scores')` dans le hook `mounted` de Vue.js, donc dès l'ouverture de la page. Un 🔥 signale les parties jouées avec la triche.
+- **Pendant la partie :** le chronomètre et le nombre d'erreurs sont affichés en haut de l'inventaire.
+- **Fin de partie :** le dénouement affiche le score détaillé et un formulaire pour le pseudo. Après l'envoi, le joueur voit ses points, son rang et le classement mis à jour.
+
+## Carte de chaleur (GeoServer)
+
+### Publication
+
+| Élément | Valeur |
+|---|---|
+| Espace de travail | `louvre` |
+| Entrepôt PostGIS | `postgis_louvre` (host `db`, base `mydb`) |
+| Couche | `louvre:objets`, en EPSG:4326 |
+| Style | `louvre:heatmap_objets` (fichier source : `geoserver/heatmap_objets.sld`) |
+
+La couche est publiée directement depuis la table `objets` : la carte de chaleur reste juste si des objets sont ajoutés ou déplacés, sans republier quoi que ce soit.
+
+### Style
+
+Le style utilise la transformation de rendu `vec:Heatmap`, fournie par l'extension WPS (activée par défaut dans l'image `kartoza/geoserver`). GeoServer calcule la densité des points à chaque requête WMS, puis la colore du jaune au rouge. Les zones sans objet restent transparentes, pour ne pas masquer le fond de carte.
+
+Nous avons adapté le style de la documentation à la distance entre nos objets : ils sont espacés de 200 m à 2 km dans Paris, donc un rayon de 40 pixels sépare bien les lieux sans révéler la position exacte d'un objet. Le rayon peut être modifié sans toucher au style, avec le paramètre WMS `env=rayon:60`.
+
+### Intégration dans la carte
+
+La couche est ajoutée à Leaflet avec `L.tileLayer.wms` (couche `louvre:objets`, format PNG transparent). Elle est créée une seule fois, puis ajoutée ou retirée de la carte par la case « Tricher » de l'inventaire. Comme Leaflet découpe l'affichage en tuiles, de légers défauts de raccord peuvent apparaître entre les tuiles, ce que le sujet autorise.
 
 ## Solution du jeu
 
@@ -116,6 +179,29 @@ Fond cartographique : © OpenStreetMap contributors.
 
 
 
+
+## Installation et déploiement
+
+Prérequis : Docker Desktop (ou Docker Engine avec Compose) et Git.
+
+```sh
+git clone https://github.com/Laila-EL-Ansar/vol-du-louvre.git
+cd vol-du-louvre
+docker compose up -d
+```
+
+Attendez environ une minute que GeoServer démarre, puis ouvrez :
+
+- le jeu : http://localhost:1234
+- GeoServer : http://localhost:8080/geoserver (`admin` / `geoserver`)
+- pgAdmin : http://localhost:5050 (`admin@admin.com` / `admin`)
+
+Au premier démarrage, tout est configuré automatiquement :
+
+- **PostgreSQL** exécute les scripts de `db/` (objets, scénario, interactions, scores).
+- **GeoServer** lit l'espace de travail `louvre` (entrepôt, couche et style) dans le dossier `geoserver-workspaces/`, monté dans son répertoire de données.
+
+Le fichier `db/export_mydb.sql` est l'export complet de la base, demandé pour le rendu. Il n'est pas nécessaire au démarrage.
 
 ## Environnement Docker et déploiement
 
@@ -214,8 +300,9 @@ Pour récupérer en local les données de la BDD et de GeoServer, exécutez les 
 docker compose cp geoserver:/opt/geoserver/data_dir/workspaces/. ./geoserver-workspaces/
 
 # Export SQL de la base (dump)
-docker compose exec -t db pg_dump --inserts -U postgres -d mydb > "./db/backup.sql"
+docker compose exec -T db pg_dump --inserts -U postgres -d mydb > db/export_mydb.sql
 ```
 
 - un dossier `./geoserver-workspaces` est créé pour les données des workspaces GeoServer
-- un fichier `./db/backup.sql` est créé pour un dump de la BDD
+- un fichier `./db/export_mydb.sql` est créé pour un dump de la BDD
+- le dossier `./geoserver-workspaces` est monté dans GeoServer : les modifications faites dans l'interface de GeoServer y sont enregistrées directement
