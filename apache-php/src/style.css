@@ -1614,3 +1614,24 @@ body {
     border: 1px solid #86654a;
     background: #f6ecd2;
 }
+
+/* ---- Case « tricher » ---- */
+.case-triche {
+    display: block;
+    margin: 0 0 18px;
+    padding: 8px 12px;
+    background: #1a1a1a;
+    border: 1px dashed #b91c1c;
+    cursor: pointer;
+}
+
+.case-triche input {
+    accent-color: #b91c1c;
+    margin-right: 6px;
+}
+
+.case-triche small {
+    display: block;
+    margin: 4px 0 0 26px;
+    color: #a89f91;
+}

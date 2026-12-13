@@ -12,7 +12,7 @@
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 
-    <link rel="stylesheet" href="/style.css?v=23">
+    <link rel="stylesheet" href="/style.css?v=24">
 
 </head>
 
@@ -268,6 +268,12 @@
                 ⏱ {{ chronoAffiche }} · {{ erreurs }} erreur{{ erreurs > 1 ? 's' : '' }}
                 <span v-if="tricheUtilisee"> · triche</span>
             </p>
+
+            <label class="case-triche">
+                <input type="checkbox" v-model="tricheActive" @change="basculerTriche">
+                Tricher : carte de chaleur des objets
+                <small>−1 500 points au score final</small>
+            </label>
 
             <p>{{ inventaire.length }}/4 pièces à conviction</p>
 
@@ -848,6 +854,7 @@
                     maintenant: Date.now(),
                     erreurs: 0,
                     tricheUtilisee: false,
+                    tricheActive: false,
                     pseudo: '',
                     resultatScore: null,
                     envoiScore: false,
@@ -1265,6 +1272,17 @@ Creuser la piste financière.`
             },
 
             methods: {
+                // Case « tricher » : affiche ou masque la carte de chaleur WMS.
+                // Dès qu'elle a été affichée une fois, la partie compte comme « avec triche ».
+                basculerTriche() {
+                    if (this.tricheActive) {
+                        coucheTriche.addTo(map);
+                        this.tricheUtilisee = true;
+                    } else {
+                        map.removeLayer(coucheTriche);
+                    }
+                },
+
                 // Affiche un nombre de secondes au format mm:ss.
                 formaterTemps(secondes) {
                     const m = String(Math.floor(secondes / 60)).padStart(2, '0');
@@ -1681,6 +1699,17 @@ Creuser la piste financière.`
 
             attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         }).addTo(map);
+
+        // Carte de chaleur publiée par GeoServer en WMS (couche louvre:objets, style heatmap_objets).
+        // L'URL vise localhost:8080 car c'est le navigateur du joueur qui appelle GeoServer.
+        var coucheTriche = L.tileLayer.wms('http://localhost:8080/geoserver/louvre/wms', {
+            layers: 'louvre:objets',
+            styles: 'heatmap_objets',
+            format: 'image/png',
+            transparent: true,
+            version: '1.1.1',
+            attribution: 'Carte de chaleur : GeoServer'
+        });
 
         var marqueurs = [];
 
